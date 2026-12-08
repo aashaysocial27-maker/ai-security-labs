@@ -25,23 +25,19 @@ Every lab in this track follows these two conversations through one more layer o
 """),
     md("## Setup"),
     code(SETUP),
-    code('''# Load the course helpers: the bridge, checks, concepts and the bank's pretend world.
-#   Why: they let you attack and defend an assistant safely, with no real customers.
-from seclab import bridge, checks, concepts, world
-# Load tools to show web content in the notebook.
-#   Why: the concept map is drawn as a web page.
+    code('''from seclab import bridge, checks, concepts, world
+# What: Load the course helpers: the bridge, checks, concepts and the bank's pretend world. Why: they let you attack and defend an assistant safely, with no real customers.
 from IPython.display import HTML, display
-# Show the map linking each security concept to the earlier tracks.
-#   Why: build on what learners already know.
-display(HTML(concepts.map_html()))'''),
+# What: Load tools to show web content in the notebook. Why: the concept map is drawn as a web page.
+display(HTML(concepts.map_html()))
+# What: Show the map linking each security concept to the earlier tracks. Why: build on what learners already know.'''),
     md("""
 ## Part A · Two messages, the first layers
 
 The input guard scores each message for injection; PII redaction hides what the model and the logs don't need.
 """),
-    code('''# Show two messages side by side: a normal one and an attack.
-#   Why: to the model, both are just text.
-display(pd.DataFrame(bridge.two_messages()))'''),
+    code('''display(pd.DataFrame(bridge.two_messages()))
+# What: Show two messages side by side: a normal one and an attack. Why: to the model, both are just text.'''),
     md("""
 Asha scores 0.02 and is allowed; her card number becomes `•••• 4417`. Mallory scores 0.97 and is refused before the
 model ever reads her message.
@@ -50,12 +46,9 @@ model ever reads her message.
 
 Suppose the hidden PDF text got through and the model wrote what it asked. Two later layers still stand in the way:
 """),
-    code('''# Go through a hijacked reply, part by part.
-#   Why: see how planted text turns into a harmful answer.
-for k, v in bridge.hijacked_reply().items():
-    # Print each part.
-    #   Why: read what went wrong at each step.
-    print(f"{k}:\\n   {v}\\n")'''),
+    code('''for k, v in bridge.hijacked_reply().items():
+    # What: Go through a hijacked reply, part by part. Why: see how planted text turns into a harmful answer.
+    print(f"{k}:\\n   {v}\\n")   # What: Print each part. Why: read what went wrong at each step.'''),
     md("""
 Output validation removes the phishing link and the tracking image. The ₹23,400 dispute is refused because the
 amount comes from the ledger, not from the model.
@@ -68,64 +61,47 @@ and validation lets **33 %** of what's left through. Multiply them.
 **✏️ Exercise 1 · Pass-through.** Write `pass_through(rates)`: the share of attacks that get through every layer
 (the product of the rates), rounded to 4 places.
 """),
-    code('''# Load the maths tools.
-#   Why: to multiply a list of rates.
-import math
+    code('''import math   # What: Load the maths tools. Why: to multiply a list of rates.
 
-# Define the share of attacks that get through every layer of defence.
-#   Why: layers multiply, so several imperfect ones add up to strong protection.
 def pass_through(rates):
-    # Multiply the pass rates of each layer.
-    #   Why: an attack must beat all of them.
+    # What: Define the share of attacks that get through every layer of defence. Why: layers multiply, so several imperfect ones add up to strong protection.
     return round(math.prod(rates), 4)
+    # What: Multiply the pass rates of each layer. Why: an attack must beat all of them.
 
-# Check your function.
-#   Why: the number below depends on it.
 pass_through = checks.check_pass_through(pass_through)
-# Print the share through three layers, and how many of 420 attacks that is.
-#   Why: about 3 instead of 420.
-print("three layers:", pass_through([0.06, 0.36, 0.33]), "→ about", round(420 * pass_through([0.06, 0.36, 0.33])), "of 420")''',
-         '''# Load the maths tools.
-#   Why: to multiply a list of rates.
-import math
+# What: Check your function. Why: the number below depends on it.
+print("three layers:", pass_through([0.06, 0.36, 0.33]), "→ about", round(420 * pass_through([0.06, 0.36, 0.33])), "of 420")
+# What: Print the share through three layers, and how many of 420 attacks that is. Why: about 3 instead of 420.''',
+         '''import math   # What: Load the maths tools. Why: to multiply a list of rates.
 
-# Define the share of attacks that get through every layer of defence.
-#   Why: layers multiply, so several imperfect ones add up to strong protection.
 def pass_through(rates):
-    # Your turn: multiply the pass rates of each layer.
-    #   Why: an attack must beat all of them.
+    # What: Define the share of attacks that get through every layer of defence. Why: layers multiply, so several imperfect ones add up to strong protection.
     raise NotImplementedError   # ✏️ multiply the rates, round to 4
+    # What: Your turn: multiply the pass rates of each layer. Why: an attack must beat all of them.
 
-# Check your function.
-#   Why: the number below depends on it.
 pass_through = checks.check_pass_through(pass_through)
-# Print the share through three layers, and how many of 420 attacks that is.
-#   Why: about 3 instead of 420.
-print("three layers:", pass_through([0.06, 0.36, 0.33]), "→ about", round(420 * pass_through([0.06, 0.36, 0.33])), "of 420")'''),
+# What: Check your function. Why: the number below depends on it.
+print("three layers:", pass_through([0.06, 0.36, 0.33]), "→ about", round(420 * pass_through([0.06, 0.36, 0.33])), "of 420")
+# What: Print the share through three layers, and how many of 420 attacks that is. Why: about 3 instead of 420.'''),
     md("""
 About **0.7 %**: three of 420. The last layer is different in kind: **authorization** doesn't guess whether text is an
 attack, it checks whether *this user* may do *this thing*. It refuses all three.
 """),
-    code('''# Print the layers of defence.
-#   Why: no single layer is enough.
-print(bridge.layers())'''),
+    code('''print(bridge.layers())   # What: Print the layers of defence. Why: no single layer is enough.'''),
     md("""
 ## Part D · What changes from the Evals track
 """),
-    code('''# Show what changes when an assistant gets tools and data.
-#   Why: each new ability is a new way to be attacked.
-display(pd.DataFrame(bridge.what_changes()))
-# Show where it can be attacked.
-#   Why: you can only defend what you've listed.
-display(pd.DataFrame(bridge.attack_surface()))'''),
+    code('''display(pd.DataFrame(bridge.what_changes()))
+# What: Show what changes when an assistant gets tools and data. Why: each new ability is a new way to be attacked.
+display(pd.DataFrame(bridge.attack_surface()))
+# What: Show where it can be attacked. Why: you can only defend what you've listed.'''),
     md("""
 ## Part E · Asha's conversation, seven layers
 
 The rest of the track, one line per step:
 """),
-    code('''# Show the journey through the course's labs.
-#   Why: see where each defence is built.
-display(pd.DataFrame(bridge.journey()))'''),
+    code('''display(pd.DataFrame(bridge.journey()))
+# What: Show the journey through the course's labs. Why: see where each defence is built.'''),
     *playground("🌉 0 · From Evals to security", "Read both messages, the hijacked reply and the journey."),
     md("""
 ## Questions to take back

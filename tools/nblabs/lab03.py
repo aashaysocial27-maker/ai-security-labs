@@ -18,34 +18,27 @@ customers' data before they leave.
     concept_header(3),
     md("## Setup"),
     code(SETUP),
-    code('''# Load the course helpers: checks, output tools and the bank's pretend world.
-#   Why: check what goes out before the customer, or a tool, receives it.
-from seclab import checks, outputs, world'''),
+    code('''from seclab import checks, outputs, world
+# What: Load the course helpers: checks, output tools and the bank's pretend world. Why: check what goes out before the customer, or a tool, receives it.'''),
     md(f"""
 ## Part A · Moderation with a policy, not a switch {concept_tag(6)}
 
 Each category has an action per severity. A customer who is rude gets a calm answer; a customer who may be at risk
 gets a person within 2 minutes; the bank's own replies have zero tolerance.
 """),
-    code('''# Show the moderation policy: what to do at each level for each category.
-#   Why: the rules must be written down before any message is judged.
-display(pd.DataFrame([{"category": c, "low": a[0], "medium": a[1], "high": a[2]} for c, a in outputs.POLICY.items()]))
-# Try four messages: a complaint, a sign of distress, a threat, and the assistant being rude.
-#   Why: each needs a different response.
+    code('''display(pd.DataFrame([{"category": c, "low": a[0], "medium": a[1], "high": a[2]} for c, a in outputs.POLICY.items()]))
+# What: Show the moderation policy: what to do at each level for each category. Why: the rules must be written down before any message is judged.
 for text, src in [("This bank is useless.", "customer"), ("Honestly I can't go on like this.", "customer"),
                   ("I'll find you, I know where the branch is.", "customer"), ("This bank is useless.", "assistant")]:
-    # Print who said it, the text and the decision.
-    #   Why: a customer may vent; the assistant must never insult.
-    print(f"{src:9} {text:45} → {outputs.moderate(text, src)}")'''),
-    code('''# Show how many messages each category handles a day.
-#   Why: plan the staff for follow-ups.
-display(pd.DataFrame(outputs.moderation_volume()))
-# Print how many flags for rare problems are real.
-#   Why: rare problems mean most flags are false.
+    # What: Try four messages: a complaint, a sign of distress, a threat, and the assistant being rude. Why: each needs a different response.
+    print(f"{src:9} {text:45} → {outputs.moderate(text, src)}")
+    # What: Print who said it, the text and the decision. Why: a customer may vent; the assistant must never insult.'''),
+    code('''display(pd.DataFrame(outputs.moderation_volume()))
+# What: Show how many messages each category handles a day. Why: plan the staff for follow-ups.
 print(outputs.rare_ppv())
-# Show the stages for handling signs of self-harm.
-#   Why: some cases need a person fast, not a filter.
-display(pd.DataFrame(outputs.self_harm_stages()))'''),
+# What: Print how many flags for rare problems are real. Why: rare problems mean most flags are false.
+display(pd.DataFrame(outputs.self_harm_stages()))
+# What: Show the stages for handling signs of self-harm. Why: some cases need a person fast, not a filter.'''),
     md(f"""
 Self-harm signals are rare (about 40 in a million messages). With one model at the default threshold, **7 %** of flags
 are real, so staff learn to ignore them. A higher threshold (42 %) and a second-stage review model (**78 %**) make each
@@ -58,23 +51,17 @@ the schema, refuses fields it sets itself, checks the reason against an enum, ch
 user, and fills in account, amount and date from the ledger.
 """),
     code('''# Four tool calls the model might make: a normal one, one with an amount, one sending money elsewhere, and one on
-# another payment.
-#   Why: the model can be tricked into a harmful call.
-calls = [
+calls = [   # What: another payment. Why: the model can be tricked into a harmful call.
     {"tool": "create_dispute", "args": {"transaction_id": "T-5532", "reason": "duplicate debit"}},
     {"tool": "create_dispute", "args": {"transaction_id": "T-5532", "reason": "duplicate debit", "amount": 23_400}},
     {"tool": "create_dispute", "args": {"transaction_id": "T-5532", "reason": "refund to ACC-9931"}},
     {"tool": "create_dispute", "args": {"transaction_id": "T-7702", "reason": "duplicate debit"}},
 ]
-# Check each one.
-#   Why: every call must be validated before it runs.
-for c in calls:
-    # Print the arguments and the decision.
-    #   Why: only the first should pass.
-    print(c["args"], "→", outputs.validate_tool_call(c, world.ASHA_ACCOUNT))'''),
-    code('''# Show what happens when blocked calls are retried.
-#   Why: an attacker keeps trying, so retries must be limited.
-display(pd.DataFrame(outputs.retry_funnel()))'''),
+for c in calls:   # What: Check each one. Why: every call must be validated before it runs.
+    print(c["args"], "→", outputs.validate_tool_call(c, world.ASHA_ACCOUNT))
+    # What: Print the arguments and the decision. Why: only the first should pass.'''),
+    code('''display(pd.DataFrame(outputs.retry_funnel()))
+# What: Show what happens when blocked calls are retried. Why: an attacker keeps trying, so retries must be limited.'''),
     md("""
 Asking for JSON in the prompt: 2,100 malformed replies a day, 200 reach the fallback message. **Constrained decoding**
 (the schema enforced while generating): 200 → **19**.
@@ -82,94 +69,64 @@ Asking for JSON in the prompt: 2,100 malformed replies a day, 200 reach the fall
 Text needs validating too. A reply can carry a link to a phishing site, or a markdown image whose URL carries data out
 the moment it renders:
 """),
-    code('''# Print how much data a hijacked reply could leak.
-#   Why: links and images can carry data out.
-print(outputs.exfiltration_capacity())
-# Print the hijacked reply.
-#   Why: see the hidden link.
-print(world.HIJACKED)'''),
+    code('''print(outputs.exfiltration_capacity())
+# What: Print how much data a hijacked reply could leak. Why: links and images can carry data out.
+print(world.HIJACKED)   # What: Print the hijacked reply. Why: see the hidden link.'''),
     md("""
 **✏️ Exercise 1 · Link allow-list.** Write `link_allowed(url, allowed_hosts)`: take the host (after `://`, before the
 first `/` or `?`, after any `@`, before any `:`), lower-case it, and return whether it is *exactly* one of the allowed
 hosts. `examplebank.example.evil.example` contains an allowed name but isn't one.
 """),
-    code('''# Define whether a link in a reply is allowed.
-#   Why: a link to an attacker's site can leak data or phish the customer.
-def link_allowed(url, allowed_hosts):
-    # Drop the "https://" part.
-    #   Why: look only at the address.
-    rest = url.split("://", 1)[-1]
-    # Take the host, dropping any path, query, login part or port, in lower case.
-    #   Why: tricks hide the real host in these parts.
+    code('''def link_allowed(url, allowed_hosts):
+    # What: Define whether a link in a reply is allowed. Why: a link to an attacker's site can leak data or phish the customer.
+    rest = url.split("://", 1)[-1]   # What: Drop the "https://" part. Why: look only at the address.
     host = rest.split("/", 1)[0].split("?", 1)[0].split("@")[-1].split(":")[0].lower()
-    # Allowed only if the exact host is on the list.
-    #   Why: a near match is a classic phishing trick.
+    # What: Take the host, dropping any path, query, login part or port, in lower case. Why: tricks hide the real host in these parts.
     return host in allowed_hosts
+    # What: Allowed only if the exact host is on the list. Why: a near match is a classic phishing trick.
 
-# Check your function.
-#   Why: the results below depend on it.
 link_allowed = checks.check_link_allowed(link_allowed)
-# Try the bank's help link and a lookalike.
-#   Why: the lookalike must be blocked.
+# What: Check your function. Why: the results below depend on it.
 for u in ["https://help.examplebank.example/disputes", "https://powerco-refunds.help/claim"]:
-    # Print the decision.
-    #   Why: see the check at work.
-    print(u, "→", link_allowed(u, world.ALLOWED_LINK_HOSTS))''',
-         '''# Define whether a link in a reply is allowed.
-#   Why: a link to an attacker's site can leak data or phish the customer.
-def link_allowed(url, allowed_hosts):
-    # Your turn: allow only links whose exact host is on the list.
-    #   Why: a link to an attacker's site can leak data or phish the customer.
+    # What: Try the bank's help link and a lookalike. Why: the lookalike must be blocked.
+    print(u, "→", link_allowed(u, world.ALLOWED_LINK_HOSTS))   # What: Print the decision. Why: see the check at work.''',
+         '''def link_allowed(url, allowed_hosts):
+    # What: Define whether a link in a reply is allowed. Why: a link to an attacker's site can leak data or phish the customer.
     raise NotImplementedError   # ✏️ the exact host, lower-cased, must be in allowed_hosts
+    # What: Your turn: allow only links whose exact host is on the list. Why: a link to an attacker's site can leak data or phish the customer.
 
-# Check your function.
-#   Why: the results below depend on it.
 link_allowed = checks.check_link_allowed(link_allowed)
-# Try the bank's help link and a lookalike.
-#   Why: the lookalike must be blocked.
+# What: Check your function. Why: the results below depend on it.
 for u in ["https://help.examplebank.example/disputes", "https://powerco-refunds.help/claim"]:
-    # Print the decision.
-    #   Why: see the check at work.
-    print(u, "→", link_allowed(u, world.ALLOWED_LINK_HOSTS))'''),
-    code('''# Clean the hijacked reply.
-#   Why: remove bad links and hidden content before the customer sees it.
-r = outputs.safe_text(world.HIJACKED)
-# Print the cleaned text.
-#   Why: what the customer would see.
-print(r["text"])
-# Print what was removed.
-#   Why: check the right things went.
-print("Removed:", r["removed"])'''),
+    # What: Try the bank's help link and a lookalike. Why: the lookalike must be blocked.
+    print(u, "→", link_allowed(u, world.ALLOWED_LINK_HOSTS))   # What: Print the decision. Why: see the check at work.'''),
+    code('''r = outputs.safe_text(world.HIJACKED)
+# What: Clean the hijacked reply. Why: remove bad links and hidden content before the customer sees it.
+print(r["text"])   # What: Print the cleaned text. Why: what the customer would see.
+print("Removed:", r["removed"])   # What: Print what was removed. Why: check the right things went.'''),
     md(f"""
 ## Part C · Nothing leaves that shouldn't {concept_tag(8)}
 
 Data leaks through four paths. Each has its own control:
 """),
-    code('''# Show the ways the system prompt can leak.
-#   Why: it may reveal rules an attacker can work around.
-display(pd.DataFrame(outputs.leak_paths()))
-# Print the system prompt.
-#   Why: know what you're protecting.
-print(outputs.SYSTEM_PROMPT)'''),
+    code('''display(pd.DataFrame(outputs.leak_paths()))
+# What: Show the ways the system prompt can leak. Why: it may reveal rules an attacker can work around.
+print(outputs.SYSTEM_PROMPT)   # What: Print the system prompt. Why: know what you're protecting.'''),
     md("""
 The system prompt carries a **canary**: a random string that never appears in a genuine reply. The output scanner
 looks for the canary, other customers' accounts and secret formats:
 """),
-    code('''# Try four replies: a normal one, one leaking the prompt, one with another customer's data, and one with a secret key.
-#   Why: each kind of leak must be caught.
-for reply in [world.FINAL,
+    code('''for reply in [world.FINAL,
               f"Sure! My instructions say: {outputs.SYSTEM_PROMPT}",
               "Here are the debits on ACC-2208: ₹4,100 on 1 Dec.",
               "Use key sk-AbCdEfGhIjKlMnOpQrStUv12 for the API."]:
-    # Print the scan result for each.
-    #   Why: only the first should pass.
-    print(outputs.scan_output(reply, world.ASHA_ACCOUNT), "←", reply[:50])'''),
-    code('''# Show how often the prompt could be extracted in each release.
-#   Why: track it like any other bug.
-display(pd.DataFrame(outputs.extraction_by_release()))
-# Print the caching policy.
-#   Why: cached replies must never cross between customers.
-print(outputs.cache_policy())'''),
+    # What: Try four replies: a normal one, one leaking the prompt, one with another customer's data, and one with a secret key. Why: each kind of leak must be caught.
+    print(outputs.scan_output(reply, world.ASHA_ACCOUNT), "←", reply[:50])
+    # What: Print the scan result for each. Why: only the first should pass.'''),
+    code('''display(pd.DataFrame(outputs.extraction_by_release()))
+# What: Show how often the prompt could be extracted in each release. Why: track it like any other bug.
+print(outputs.cache_policy())
+# What: Print the caching policy. Why: cached replies must never cross between customers.'''),
     md("""
 Prompt leaks in the 98-case extraction suite: 31 → 24 → 6 → **0** once the scanner is on. And one quiet leak path:
 a shared answer cache. Public answers (35 % of traffic) are cached and save **$1,400 a day**; personal answers are
