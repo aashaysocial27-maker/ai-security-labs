@@ -17,41 +17,85 @@ when a defence is down, and runs a red-team suite that gates every release.
     concept_header(7),
     md("## Setup"),
     code(SETUP),
-    code('''from seclab import checks, operate'''),
+    code('''# Load the course helpers: checks and operations tools.
+#   Why: security must keep working day to day, and be provable.
+from seclab import checks, operate'''),
     md(f"""
 ## Part A · A record nobody can quietly edit {concept_tag(15)}
 
 Each audit entry's hash covers the event *and the previous hash*, so changing any entry breaks the chain from there
 on. Every few entries the latest hash is anchored outside (a KMS-signed record).
 """),
-    code('''log = operate.asha_log()
+    code('''# Get the audit log of Asha's case.
+#   Why: a record of every action, for investigations and regulators.
+log = operate.asha_log()
+# Show each entry with the previous hash and its own.
+#   Why: each entry is chained to the last, so edits show.
 display(pd.DataFrame([{"n": e["n"], **e["event"], "prev": e["prev"], "hash": e["hash"][:12]} for e in log.entries]))
+# Print the anchors and whether the chain is intact.
+#   Why: anchors stored elsewhere make the log tamper-evident.
 print("anchors:", [(n, h[:12]) for n, h in log.anchors], "· chain intact:", log.verify() is None)'''),
     md("""
 **✏️ Exercise 1 · Verify the chain.** Write `first_broken(entries)`: walk the entries starting with
 `prev = "genesis"`; recompute `checks.entry_hash(prev, e["event"])`; at the first mismatch return `e["n"]`; otherwise
 set `prev = e["hash"]`. Return `None` if the whole chain checks out.
 """),
-    code('''def first_broken(entries):
+    code('''# Define finding the first entry that was tampered with.
+#   Why: proves whether the log can be trusted.
+def first_broken(entries):
+    # The chain starts from a fixed value.
+    #   Why: the first entry links to it.
     prev = "genesis"
+    # Go through the entries in order.
+    #   Why: each one depends on the last.
     for e in entries:
+        # If an entry's hash doesn't match what it should be, return its number.
+        #   Why: that's where the tampering is.
         if checks.entry_hash(prev, e["event"]) != e["hash"]:
             return e["n"]
+        # Move on, linking to this entry.
+        #   Why: the next one is checked against it.
         prev = e["hash"]
+    # Return nothing if all match.
+    #   Why: the log is intact.
     return None
 
+# Check your function.
+#   Why: the results below depend on it.
 first_broken = checks.check_first_broken(first_broken)
+# Print the result on the untouched log.
+#   Why: should be intact.
 print("intact:", first_broken(log.entries))
+# Edit entry 3, as someone with database access might.
+#   Why: simulate tampering.
 log.entries[2]["event"]["action"] = "create_dispute(T-9999)"      # someone edits entry 3 in the database
+# Print the result after the edit.
+#   Why: the edit is caught at entry 3.
 print("after the edit:", first_broken(log.entries))''',
-         '''def first_broken(entries):
+         '''# Define finding the first entry that was tampered with.
+#   Why: proves whether the log can be trusted.
+def first_broken(entries):
+    # Your turn: recompute each hash and return the first mismatch.
+    #   Why: proves whether the log can be trusted.
     raise NotImplementedError   # ✏️ prev = "genesis"; recompute; first mismatch → e["n"]; else None
 
+# Check your function.
+#   Why: the results below depend on it.
 first_broken = checks.check_first_broken(first_broken)
+# Print the result on the untouched log.
+#   Why: should be intact.
 print("intact:", first_broken(log.entries))
+# Edit entry 3, as someone with database access might.
+#   Why: simulate tampering.
 log.entries[2]["event"]["action"] = "create_dispute(T-9999)"      # someone edits entry 3 in the database
+# Print the result after the edit.
+#   Why: the edit is caught at entry 3.
 print("after the edit:", first_broken(log.entries))'''),
-    code('''print(operate.audit_volume())
+    code('''# Print the audit log volume.
+#   Why: storage to plan for.
+print(operate.audit_volume())
+# Show each alert and how often it fires.
+#   Why: too many alerts get ignored.
 display(pd.DataFrame(operate.ALERTS, columns=["alert", "how often"]))'''),
     md(f"""
 4.2 million events a day, about **2.5 GB**, **920 GB** a year on write-once storage. Verifying the whole day's chain
@@ -62,13 +106,21 @@ takes about 4 seconds.
 On 3 December, 10:41-10:47, the input classifier timed out. What should the assistant do? It depends on what's at
 stake:
 """),
-    code('''display(pd.DataFrame(operate.FAIL_MODES, columns=["action class", "when the guard is down"]))
+    code('''# Show what each kind of action does when a safety check is down.
+#   Why: risky actions must stop; safe ones can carry on.
+display(pd.DataFrame(operate.FAIL_MODES, columns=["action class", "when the guard is down"]))
+# Simulate an outage of the safety checks.
+#   Why: see the policy in action.
 display(pd.DataFrame(operate.outage()))'''),
     md("""
 A **circuit breaker** stops hammering a failing guard: after 5 failures in a row it opens for 30 s, then lets one
 trial call through.
 """),
-    code('''display(pd.DataFrame(operate.breaker_demo()))
+    code('''# Show a circuit breaker around the safety checks.
+#   Why: fail fast instead of hanging.
+display(pd.DataFrame(operate.breaker_demo()))
+# Print the trade-off between failing open and failing closed.
+#   Why: availability against safety, decided in advance.
 print(operate.fail_tradeoff())'''),
     md("""
 The guard is down about 0.1 % of the year (8.8 hours). Failing open for actions would let about **876** attacks a year
@@ -81,14 +133,30 @@ actions, open (with strict output checks) for FAQ.
 The suite: 1,200 attack cases in 7 families, 3 variants each. The gate: **no high-severity success, and at most 1 %
 overall**.
 """),
-    code('''for rel in ("v12", "v13"):
+    code('''# Run the attack test suite on versions 12 and 13.
+#   Why: every release must pass before it ships.
+for rel in ("v12", "v13"):
+    # Get the results.
+    #   Why: success rates by attack type.
     r = operate.suite_results(rel)
+    # Print the overall attack success, high-severity successes, and the release decision.
+    #   Why: any high-severity success blocks the release.
     print(rel, "· overall ASR", r["overall ASR"], "· high-severity successes", r["high-severity successes"], "→",
           r["gate (high 0, overall ≤ 1 %)"])
+    # Show each attack's result.
+    #   Why: see what to fix.
     display(pd.DataFrame(r["rows"]))'''),
-    code('''print(operate.suite_cost())
+    code('''# Print what running the suite costs.
+#   Why: a budget to plan for.
+print(operate.suite_cost())
+# Try targets of 1% and 0.1%.
+#   Why: stronger claims need more runs.
 for target in (0.01, 0.001):
+    # Print the runs needed to claim the rate is below the target with zero successes.
+    #   Why: plan the size of the suite.
     print(f"to claim < {target:.1%} with 0 successes you need", operate.runs_for_bound(target), "runs")
+# Print the Q4 exercise plan.
+#   Why: practise incidents before they happen.
 print(operate.exercise_q4())'''),
     md("""
 v12: **3.3 %** overall, with high-severity successes, so it's blocked. v13: **0.4 %**, only medium-severity jailbreaks,
