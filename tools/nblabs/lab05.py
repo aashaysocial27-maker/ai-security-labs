@@ -1,4 +1,4 @@
-"""Lab 5 · Actions: least-privilege tools (10), authorization for agents (11), human approval (12), tool sandboxing (21)."""
+"""Lab 5 · Actions: least-privilege tools (15), authorization for agents (16), human approval (17), tool sandboxing (18)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "05_actions"
@@ -21,7 +21,7 @@ opened in a box with no network.
     code('''from seclab import actions, checks, world
 # What: Load the course helpers: action tools, checks and the bank's pretend world. Why: actions like refunds are where mistakes cost real money.'''),
     md(f"""
-## Part A · Narrow tools {concept_tag(10)}
+## Part A · Narrow tools {concept_tag(15)}
 
 The first version gave the model one tool: `bank_api(method, path, body)`. Now it has four, each doing one task, and
 the server sets every parameter that decides *whose* data or *how much*.
@@ -40,7 +40,7 @@ print("A burst across all users:", actions.rate_check(1, 3_100))
     md(f"""
 140 endpoints become 4; "any account" becomes "the user's own"; unlimited writes become 5 disputes an hour.
 
-## Part B · The agent acts *for* Asha, with her rights {concept_tag(11)}
+## Part B · The agent acts *for* Asha, with her rights {concept_tag(16)}
 
 Each session gets an **on-behalf-of token**: who the customer is, which agent acts, which scopes, which accounts, and
 an expiry 15 minutes away. It's signed, so neither the model nor Mallory can change it.
@@ -88,7 +88,7 @@ print(actions.denials_month())
 This is the gate from Lab 0 that refuses all of what's left: it doesn't care how persuasive the text was. A month
 brings about **1,940** refusals: 1,610 are the model guessing a wrong account, 330 are attacks, 0 succeed.
 
-## Part C · A person approves the big ones {concept_tag(12)}
+## Part C · A person approves the big ones {concept_tag(17)}
 
 Route by risk: small and reversible runs on its own; large or irreversible waits for a person; money out to a third
 party is never offered.
@@ -121,7 +121,7 @@ At ₹1,000 Ravi gets 400 requests a day, spends 9 seconds on each and says yes 
 reviewed each properly (70 s), utilisation would be **0.97** and the queue unbounded in practice. At **₹5,000**: 30 a
 day, ρ **0.07**, real reviews.
 
-## Part D · Open untrusted files in a box {concept_tag(21)}
+## Part D · Open untrusted files in a box {concept_tag(18)}
 """),
     code('''display(pd.DataFrame(actions.LADDER, columns=["isolation", "good for"]))
 # What: Show levels of isolation and what each suits. Why: run risky code where it can't reach anything else.

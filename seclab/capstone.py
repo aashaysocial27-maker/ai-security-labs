@@ -23,19 +23,19 @@ class Design:
 
 
 def release(d: Design = Design()) -> list[dict]:
-    rows = [{"stage": "CI: secret scan, SAST, 200-case red-team smoke", "days": 0.05, "$": 5, "concepts": "14, 24"}]
+    rows = [{"stage": "CI: secret scan, SAST, 200-case red-team smoke", "days": 0.05, "$": 5, "concepts": "19, 24"}]
     if d.full_suite:
         rows.append({"stage": "Full red-team suite (1,200 × 3) + bounds per family", "days": 0.05, "$": 83,
-                     "concepts": "24, 1, 2, 3, 8"})
+                     "concepts": "24, 2, 3, 4, 10"})
     rows.append({"stage": "Threat-model and register review of the diff (≈ 4 h of people)", "days": 0.25, "$": 0,
-                 "concepts": "16"})
+                 "concepts": "1"})
     if d.manifest_review:
         rows.append({"stage": "Tool, scope and MCP manifest diff review (≈ 1 h)", "days": 0.15, "$": 0,
-                     "concepts": "10, 11, 23"})
+                     "concepts": "15, 16, 21"})
     if d.canary:
         rows.append({"stage": "Canary 5 % for 2 days: guard rates, 403s, approvals", "days": 2.0, "$": 40,
-                     "concepts": "4, 6, 11, 12, 17"})
-    rows.append({"stage": "Rollout 5 → 100 % with fail-closed and audit checks", "days": 1.0, "$": 0, "concepts": "15, 17"})
+                     "concepts": "6, 8, 16, 17, 23"})
+    rows.append({"stage": "Rollout 5 → 100 % with fail-closed and audit checks", "days": 1.0, "$": 0, "concepts": "22, 23"})
     rows.append({"stage": "Total for one release", "days": round(sum(r["days"] for r in rows), 2),
                  "$": sum(r["$"] for r in rows), "concepts": ""})
     return rows
@@ -44,14 +44,14 @@ def release(d: Design = Design()) -> list[dict]:
 def monthly(d: Design = Design()) -> list[dict]:
     scale = d.messages_per_day / 1_000_000
     guard = (3_100 if d.cascade_guard else 3_100 - 810 + 9_000) * scale
-    rows = [("Input guard (4, 3)", "1 M scores + 90,000 LLM checks a day" if d.cascade_guard
+    rows = [("Input guard (6, 4)", "1 M scores + 90,000 LLM checks a day" if d.cascade_guard
              else "1 M scores + 1 M LLM checks a day", guard),
-            ("Moderation (6)", "2 M calls a day, in and out", 2_200 * scale),
-            ("PII and leak scanning (7, 8)", "1 M in + 1 M out a day", 600 * scale),
-            ("Tool gateway and authz (10, 11)", "930,000 calls a day", 900 * scale),
-            ("Sandboxes (21)", "40,000 parses a day, pool of 8", 1_300 * scale),
-            ("Vault and scanning (14, 20)", "18,000 reads; 40 GB of logs a day", 1_100 if d.short_lived_creds else 900),
-            ("Audit (15)", "4.2 M events a day, 1 year write-once" if d.audit_chain else "ordinary logs, 30 days",
+            ("Moderation (8)", "2 M calls a day, in and out", 2_200 * scale),
+            ("PII and leak scanning (7, 10)", "1 M in + 1 M out a day", 600 * scale),
+            ("Tool gateway and authz (15, 16)", "930,000 calls a day", 900 * scale),
+            ("Sandboxes (18)", "40,000 parses a day, pool of 8", 1_300 * scale),
+            ("Vault and scanning (19, 20)", "18,000 reads; 40 GB of logs a day", 1_100 if d.short_lived_creds else 900),
+            ("Audit (22)", "4.2 M events a day, 1 year write-once" if d.audit_chain else "ordinary logs, 30 days",
              (2_800 if d.audit_chain else 1_200) * scale),
             ("Red team (24)", "≈ 30 release-candidate runs + nightly" if d.full_suite else "smoke only",
              5_000 if d.full_suite else 1_000)]

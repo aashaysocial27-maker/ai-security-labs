@@ -1,4 +1,4 @@
-"""Lab 7 · Operate: audit logging (15), fail-open vs fail-closed (17), red teaming (24)."""
+"""Lab 7 · Operate: audit logging (22), fail-open vs fail-closed (23), red teaming (24)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "07_operate"
@@ -20,7 +20,7 @@ when a defence is down, and runs a red-team suite that gates every release.
     code('''from seclab import checks, operate
 # What: Load the course helpers: checks and operations tools. Why: security must keep working day to day, and be provable.'''),
     md(f"""
-## Part A · A record nobody can quietly edit {concept_tag(15)}
+## Part A · A record nobody can quietly edit {concept_tag(22)}
 
 Each audit entry's hash covers the event *and the previous hash*, so changing any entry breaks the chain from there
 on. Every few entries the latest hash is anchored outside (a KMS-signed record).
@@ -72,7 +72,7 @@ display(pd.DataFrame(operate.ALERTS, columns=["alert", "how often"]))
 4.2 million events a day, about **2.5 GB**, **920 GB** a year on write-once storage. Verifying the whole day's chain
 takes about 4 seconds.
 
-## Part B · When the guard is down {concept_tag(17)}
+## Part B · When the guard is down {concept_tag(23)}
 
 On 3 December, 10:41-10:47, the input classifier timed out. What should the assistant do? It depends on what's at
 stake:

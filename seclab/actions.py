@@ -1,4 +1,4 @@
-"""Step 5 · Actions: least-privilege tools (10), authorization for agents (11), human approval (12), sandboxing (21).
+"""Step 5 · Actions: least-privilege tools (15), authorization for agents (16), human approval (17), sandboxing (18).
 
 Assume some attacks get through the guards. What a hijacked model can then do is decided here, outside the model.
 """
@@ -11,7 +11,7 @@ import json
 
 from . import world
 
-# ------------------------------------------------------------------ 10 · Least-privilege tools
+# ------------------------------------------------------------------ 15 · Least-privilege tools
 TOOLS = {  # name: (scope needed, what the model may set, what the server sets, limit)
     "find_transactions": ("transactions:read", "date range (max 90 days)", "account (from the session)",
                           "60 a user an hour"),
@@ -53,7 +53,7 @@ def tool_volume() -> list[dict]:
             [("find_transactions", 520_000), ("policy_lookup", 380_000), ("send_sms", 18_000), ("create_dispute", 12_000)]]
 
 
-# ------------------------------------------------------------------ 11 · Authorization for agents: delegated tokens
+# ------------------------------------------------------------------ 16 · Authorization for agents: delegated tokens
 SIGNING_KEY = b"examplebank-auth-demo-key"       # in production: the auth server's key, from the vault
 SCOPE_FOR = {t: s for t, (s, *_) in TOOLS.items()}
 
@@ -127,7 +127,7 @@ def denials_month() -> dict:
             "succeeded": 0, "alert": "> 10 denials per user per hour"}
 
 
-# ------------------------------------------------------------------ 12 · Human approval for actions
+# ------------------------------------------------------------------ 17 · Human approval for actions
 def approval_rule(action: dict) -> str:
     """Route by risk: amount, reversibility, who is affected."""
     if action.get("moves_money_out") or action.get("to_third_party"):
@@ -165,7 +165,7 @@ def threshold_compare() -> list[dict]:
              **{"ρ if each review took 70 s": approver_load(30)["utilisation ρ"]}}]
 
 
-# ------------------------------------------------------------------ 21 · Tool sandboxing
+# ------------------------------------------------------------------ 18 · Tool sandboxing
 LADDER = [("process + seccomp", "trusted code"), ("container", "own code, risky input"),
           ("gVisor", "untrusted input"), ("microVM", "untrusted code or files")]
 PDF_SANDBOX = {"isolation": "microVM, a fresh one per file", "network": "none", "secrets / env": "none",

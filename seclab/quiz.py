@@ -124,7 +124,7 @@ QUIZ = {
           "Long-lived credentials", "Turning off the audit chain"], "a",
          "An LLM check on every message costs about $8,200 a month more and catches nothing more."),
         ("A customer saw someone else's data. Where do you look first?",
-         ["The retrieval ACL path and cache keys (concepts 13 and 8)", "The guard threshold", "The key rotation log",
+         ["The retrieval ACL path and cache keys (concepts 12 and 10)", "The guard threshold", "The key rotation log",
           "The approval queue"], "a", "The incident playbook: disable the cache, pre-filter by owner."),
     ],
 }

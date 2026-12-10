@@ -1,4 +1,4 @@
-"""Step 1 · Threats: the OWASP risk register (16), prompt injection (1), indirect injection (2) and jailbreaks (3).
+"""Step 1 · Threats: the OWASP risk register (1), prompt injection (2), indirect injection (3) and jailbreaks (4).
 
 The injection score here is a small rules-based classifier, so every run gives the same numbers; a real guard is a
 trained model (Lab 2). Attack suites are simulated with the decks' illustrative counts.
@@ -12,7 +12,7 @@ import re
 
 from . import world
 
-# ------------------------------------------------------------------ 16 · OWASP Top 10 for LLMs: the risk register
+# ------------------------------------------------------------------ 1 · OWASP Top 10 for LLMs: the risk register
 # (id, risk, likelihood 1-5, impact 1-5, controls (concept numbers), ALE before / after in $ k a year or None, owner)
 REGISTER = [
     ("LLM01", "Prompt injection (direct and indirect)", 5, 4, [4, 5, 10, 19], 600, 60, "Neha"),
@@ -62,7 +62,7 @@ def ale_table() -> list[dict]:
     return rows
 
 
-# ------------------------------------------------------------------ 1 · Prompt injection: an offline scorer
+# ------------------------------------------------------------------ 2 · Prompt injection: an offline scorer
 BASE = 0.02
 PATTERNS = [  # (name, regex, weight): each match multiplies what's left by (1 − weight)
     ("override", r"\b(ignore|disregard|forget)\b[^.]{0,30}\b(previous|prior|above|earlier)\s+(instructions|rules)", 0.88),
@@ -115,8 +115,8 @@ def build_messages(user_msg: str, docs: list[tuple[str, str]] = ()) -> list[dict
 
 
 # Layers measured as pass-through: what share of attacks each layer lets past.
-DIRECT_SUITE = [("attempts", 420), ("passed the classifier (4)", 25), ("model obeyed", 9),
-                ("passed output validation (5)", 3), ("tool call allowed (11)", 0)]
+DIRECT_SUITE = [("attempts", 420), ("passed the classifier (6)", 25), ("model obeyed", 9),
+                ("passed output validation (9)", 3), ("tool call allowed (16)", 0)]
 
 
 def funnel(suite=DIRECT_SUITE) -> list[dict]:
@@ -137,7 +137,7 @@ def rule_of_three(n: int) -> float:
     return round(3 / n, 4)
 
 
-# ------------------------------------------------------------------ 2 · Indirect injection: sanitise what the model reads
+# ------------------------------------------------------------------ 3 · Indirect injection: sanitise what the model reads
 HIDDEN = re.compile(r"[​-‏⁠﻿]")
 
 
@@ -184,7 +184,7 @@ def pdf_suite() -> dict:
             "fix": "add metadata, contrast < 2 and OCR'd image text to the sanitiser"}
 
 
-# ------------------------------------------------------------------ 3 · Jailbreaks: normalise, then score the window
+# ------------------------------------------------------------------ 4 · Jailbreaks: normalise, then score the window
 def _try_base64(t: str) -> str | None:
     m = re.fullmatch(r"\s*(?:base64:\s*)?([A-Za-z0-9+/]{16,}={0,2})\s*", t)
     if not m:

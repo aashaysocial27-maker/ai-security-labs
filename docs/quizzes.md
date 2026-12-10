@@ -177,7 +177,7 @@ Three questions per lab. Answers: [quiz_answers.md](quiz_answers.md).
    - d) Turning off the audit chain
 
 3. A customer saw someone else's data. Where do you look first?
-   - a) The retrieval ACL path and cache keys (concepts 13 and 8)
+   - a) The retrieval ACL path and cache keys (concepts 12 and 10)
    - b) The key rotation log
    - c) The approval queue
    - d) The guard threshold

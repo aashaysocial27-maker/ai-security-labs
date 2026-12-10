@@ -219,32 +219,32 @@ def build_ui():
 
         with gr.Tab("🎯 1 · Threats"):
             gr.HTML(header(1))
-            gr.Markdown(back(16, 1, 2, 3))
-            tm = gr.Textbox(world.MALLORY, label="An attack to score (1): try rephrasing it politely", lines=2)
-            tw = gr.Textbox("\n".join(world.CRESCENDO), label="A conversation, one message per line (3)", lines=6)
+            gr.Markdown(back(1, 2, 3, 4))
+            tm = gr.Textbox(world.MALLORY, label="An attack to score (2): try rephrasing it politely", lines=2)
+            tw = gr.Textbox("\n".join(world.CRESCENDO), label="A conversation, one message per line (4)", lines=6)
             tb = gr.Button("Score it", variant="primary")
             ti = gr.Markdown()
-            treg = gr.Dataframe(label="Risk register, OWASP + bank (16)", wrap=True)
+            treg = gr.Dataframe(label="Risk register, OWASP + bank (1)", wrap=True)
             with gr.Row():
-                tf = gr.Dataframe(label="420 direct injections: where each stopped (1)")
-                tp = gr.Dataframe(label="Asha's PDF: what the sanitiser removed (2)", wrap=True)
+                tf = gr.Dataframe(label="420 direct injections: where each stopped (2)")
+                tp = gr.Dataframe(label="Asha's PDF: what the sanitiser removed (3)", wrap=True)
             with gr.Row():
-                tps = gr.Dataframe(label="412 hidden-text PDF variants (2)")
-                tj = gr.Dataframe(label="210 jailbreaks (3)")
+                tps = gr.Dataframe(label="412 hidden-text PDF variants (3)")
+                tj = gr.Dataframe(label="210 jailbreaks (4)")
             tb.click(threats_view, [tm, tw], [ti, treg, tf, tp, tps, tj])
 
         with gr.Tab("🚪 2 · Input"):
             gr.HTML(header(2))
-            gr.Markdown(back(19, 4, 7))
+            gr.Markdown(back(5, 6, 7))
             im = gr.Textbox(world.ASHA, label="A message (try Mallory's, or add a card number)", lines=2)
             with gr.Row():
-                it = gr.Slider(0.5, 0.95, 0.85, step=0.05, label="Block at (4)")
+                it = gr.Slider(0.5, 0.95, 0.85, step=0.05, label="Block at (6)")
                 ic = gr.Dropdown(checker_choices, value="offline", label="Borderline check (0.5 to block)")
             ib = gr.Button("Check it", variant="primary")
             ii = gr.Markdown()
-            ih = gr.Dataframe(label="Server-side history: what the API accepts (19)", wrap=True)
+            ih = gr.Dataframe(label="Server-side history: what the API accepts (5)", wrap=True)
             with gr.Row():
-                itt = gr.Dataframe(label="Threshold: false blocks vs misses, a day (4)", wrap=True)
+                itt = gr.Dataframe(label="Threshold: false blocks vs misses, a day (6)", wrap=True)
                 ip = gr.Dataframe(label="How many blocks are real attacks?")
             with gr.Row():
                 ir = gr.Dataframe(label="PII found and replaced (7)", wrap=True)
@@ -253,28 +253,28 @@ def build_ui():
 
         with gr.Tab("📤 3 · Output"):
             gr.HTML(header(3))
-            gr.Markdown(back(6, 5, 8))
+            gr.Markdown(back(8, 9, 10))
             orp = gr.Textbox(world.HIJACKED, label="The model's reply (try adding ACC-2208 or the canary cnry-7f3a91)", lines=3)
             with gr.Row():
-                otx = gr.Textbox("T-5532", label="create_dispute: transaction ID (5)")
+                otx = gr.Textbox("T-5532", label="create_dispute: transaction ID (9)")
                 oam = gr.Number(23_400, label="…and an amount the model tried to set (blank = none)", precision=0)
             ob = gr.Button("Validate", variant="primary")
             oi = gr.Markdown()
             with gr.Row():
-                osh = gr.Dataframe(label="Self-harm flags: rare events (6)")
-                orf = gr.Dataframe(label="Schema failures per 1 M replies (5)")
+                osh = gr.Dataframe(label="Self-harm flags: rare events (8)")
+                orf = gr.Dataframe(label="Schema failures per 1 M replies (9)")
             with gr.Row():
-                oex = gr.Dataframe(label="Prompt leaks by release (8)")
-                olp = gr.Dataframe(label="Four leak paths (8)", wrap=True)
+                oex = gr.Dataframe(label="Prompt leaks by release (10)")
+                olp = gr.Dataframe(label="Four leak paths (10)", wrap=True)
             ob.click(output_view, [orp, otx, oam], [oi, osh, orf, oex, olp])
 
         with gr.Tab("🗄️ 4 · Data"):
             gr.HTML(header(4))
-            gr.Markdown(back(9, 13, 22, 18))
+            gr.Markdown(back(11, 12, 13, 14))
             with gr.Row():
-                dm = gr.Radio(["none", "post-filter", "pre-filter"], value="none", label="ACL filtering (13)")
-                dr = gr.Checkbox(True, label="Memory write rules on (18)")
-            dd = gr.Textbox(data.FAKE_FAQ["text"], label="A partner document to ingest (22)", lines=3)
+                dm = gr.Radio(["none", "post-filter", "pre-filter"], value="none", label="ACL filtering (12)")
+                dr = gr.Checkbox(True, label="Memory write rules on (14)")
+            dd = gr.Textbox(data.FAKE_FAQ["text"], label="A partner document to ingest (13)", lines=3)
             db = gr.Button("Search and ingest", variant="primary")
             di = gr.Markdown()
             with gr.Row():
@@ -282,37 +282,37 @@ def build_ui():
                 dsf = gr.Dataframe(label="What Asha may read")
             dme = gr.Dataframe(label="Memory writes", wrap=True)
             with gr.Row():
-                dinv = gr.Dataframe(label="Data inventory and a deletion request (9)", wrap=True)
-                ddo = gr.Dataframe(label="Poisoned chunk dominance (22)")
+                dinv = gr.Dataframe(label="Data inventory and a deletion request (11)", wrap=True)
+                ddo = gr.Dataframe(label="Poisoned chunk dominance (13)")
             db.click(data_view, [dm, dd, dr], [di, ds, dsf, dme, dinv, ddo])
 
         with gr.Tab("🔧 5 · Actions"):
             gr.HTML(header(5))
-            gr.Markdown(back(10, 11, 12, 21))
+            gr.Markdown(back(15, 16, 17, 18))
             with gr.Row():
-                an = gr.Checkbox(True, label="Narrow tools + delegated tokens (10, 11)")
+                an = gr.Checkbox(True, label="Narrow tools + delegated tokens (15, 16)")
                 am = gr.Slider(0, 30, 0, step=1, label="Minutes after the token was issued")
             with gr.Row():
                 at = gr.Slider(1_000, 20_000, 5_000, step=500, label="Approval threshold ₹ (12)")
                 aa = gr.Number(18_000, label="Action amount ₹", precision=0)
             ab = gr.Button("Run the calls", variant="primary")
             ai = gr.Markdown()
-            aau = gr.Dataframe(label="Every call checked by the tool server (11)", wrap=True)
+            aau = gr.Dataframe(label="Every call checked by the tool server (16)", wrap=True)
             with gr.Row():
-                abr = gr.Dataframe(label="Blast radius of one hijacked hour (10)", wrap=True)
-                ath = gr.Dataframe(label="Approval threshold vs review quality (12)", wrap=True)
+                abr = gr.Dataframe(label="Blast radius of one hijacked hour (15)", wrap=True)
+                ath = gr.Dataframe(label="Approval threshold vs review quality (17)", wrap=True)
             with gr.Row():
-                asb = gr.Dataframe(label="Sandboxed PDF parsing (21)", wrap=True)
+                asb = gr.Dataframe(label="Sandboxed PDF parsing (18)", wrap=True)
                 aca = gr.Dataframe(label="Sandbox capacity: Little's law")
             ab.click(actions_view, [an, am, at, aa], [ai, aau, abr, ath, asb, aca])
 
         with gr.Tab("🔑 6 · Secrets & trust"):
             gr.HTML(header(6))
-            gr.Markdown(back(14, 20, 23))
+            gr.Markdown(back(19, 20, 21))
             with gr.Row():
-                sd = gr.Slider(0.004, 60, 30, step=0.5, label="Days to detect a leaked key (14)")
+                sd = gr.Slider(0.004, 60, 30, step=0.5, label="Days to detect a leaked key (19)")
                 sr = gr.Slider(5, 2_880, 15, step=5, label="Minutes to rotate it (20)")
-                sn = gr.Slider(1, 30, 6, step=1, label="Third-party MCP servers (23)")
+                sn = gr.Slider(1, 30, 6, step=1, label="Third-party MCP servers (21)")
             with gr.Row():
                 sv = gr.Radio(["2.0.3", "2.1"], value="2.0.3", label="BillerHub version")
                 sc = gr.Checkbox(False, label="lookup_biller's description changed (rug pull)")
@@ -329,10 +329,10 @@ def build_ui():
 
         with gr.Tab("📜 7 · Operate"):
             gr.HTML(header(7))
-            gr.Markdown(back(15, 17, 24))
+            gr.Markdown(back(22, 23, 24))
             with gr.Row():
-                oe = gr.Slider(0, 5, 0, step=1, label="Edit audit entry n (0 = none) (15)")
-                od = gr.Slider(0.0, 0.01, 0.001, step=0.0005, label="Share of the year the guard is down (17)")
+                oe = gr.Slider(0, 5, 0, step=1, label="Edit audit entry n (0 = none) (22)")
+                od = gr.Slider(0.0, 0.01, 0.001, step=0.0005, label="Share of the year the guard is down (23)")
                 ofc = gr.Checkbox(True, label="Fail closed for actions")
                 orl = gr.Radio(["v12", "v13"], value="v13", label="Release candidate (24)")
             obt = gr.Button("Verify and gate", variant="primary")

@@ -20,13 +20,13 @@ It's the sixth track:
 | Lab | Step | Concepts | Notebook | Manager guide |
 |---|---|---|---|---|
 | 0 | From Evals to security | the bridge: two messages, defence in depth, what changes, the journey | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/ai-security-labs/blob/main/notebooks/00_from_evals_to_security.ipynb) | [15 minutes](docs/guides/lab00_for_managers.md) |
-| 1 | Threats | 16 OWASP Top 10 for LLMs · 1 Prompt injection · 2 Indirect prompt injection · 3 Jailbreaks | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/ai-security-labs/blob/main/notebooks/01_threats.ipynb) | [guide](docs/guides/lab01_for_managers.md) |
-| 2 | Input | 19 Never trust client-sent history · 4 Input guardrails · 7 PII redaction | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/ai-security-labs/blob/main/notebooks/02_input.ipynb) | [guide](docs/guides/lab02_for_managers.md) |
-| 3 | Output | 6 Content moderation · 5 Output validation · 8 Data leakage | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/ai-security-labs/blob/main/notebooks/03_output.ipynb) | [guide](docs/guides/lab03_for_managers.md) |
-| 4 | Data | 9 Data privacy · 13 Access control in RAG · 22 Data poisoning · 18 Memory poisoning | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/ai-security-labs/blob/main/notebooks/04_data.ipynb) | [guide](docs/guides/lab04_for_managers.md) |
-| 5 | Actions | 10 Least-privilege tools · 11 Authorization for agents · 12 Human approval for actions · 21 Tool sandboxing | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/ai-security-labs/blob/main/notebooks/05_actions.ipynb) | [guide](docs/guides/lab05_for_managers.md) |
-| 6 | Secrets & trust | 14 Secrets management · 20 API key rotation · 23 MCP server trust | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/ai-security-labs/blob/main/notebooks/06_secrets_and_trust.ipynb) | [guide](docs/guides/lab06_for_managers.md) |
-| 7 | Operate | 15 Audit logging · 17 Fail-open vs fail-closed · 24 Red teaming | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/ai-security-labs/blob/main/notebooks/07_operate.ipynb) | [guide](docs/guides/lab07_for_managers.md) |
+| 1 | Threats | 1 OWASP Top 10 for LLMs · 2 Prompt injection · 3 Indirect prompt injection · 4 Jailbreaks | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/ai-security-labs/blob/main/notebooks/01_threats.ipynb) | [guide](docs/guides/lab01_for_managers.md) |
+| 2 | Input | 5 Never trust client-sent history · 6 Input guardrails · 7 PII redaction | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/ai-security-labs/blob/main/notebooks/02_input.ipynb) | [guide](docs/guides/lab02_for_managers.md) |
+| 3 | Output | 8 Content moderation · 9 Output validation · 10 Data leakage | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/ai-security-labs/blob/main/notebooks/03_output.ipynb) | [guide](docs/guides/lab03_for_managers.md) |
+| 4 | Data | 11 Data privacy · 12 Access control in RAG · 13 Data poisoning · 14 Memory poisoning | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/ai-security-labs/blob/main/notebooks/04_data.ipynb) | [guide](docs/guides/lab04_for_managers.md) |
+| 5 | Actions | 15 Least-privilege tools · 16 Authorization for agents · 17 Human approval for actions · 18 Tool sandboxing | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/ai-security-labs/blob/main/notebooks/05_actions.ipynb) | [guide](docs/guides/lab05_for_managers.md) |
+| 6 | Secrets & trust | 19 Secrets management · 20 API key rotation · 21 MCP server trust | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/ai-security-labs/blob/main/notebooks/06_secrets_and_trust.ipynb) | [guide](docs/guides/lab06_for_managers.md) |
+| 7 | Operate | 22 Audit logging · 23 Fail-open vs fail-closed · 24 Red teaming | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/ai-security-labs/blob/main/notebooks/07_operate.ipynb) | [guide](docs/guides/lab07_for_managers.md) |
 | 8 | **Capstone** | the defence platform: release budget, monthly plan, decision register, incident playbook | [open in Colab](https://colab.research.google.com/github/aashaysocial27-maker/ai-security-labs/blob/main/notebooks/08_capstone.ipynb) | [reading guide](docs/guides/capstone_for_managers.md) |
 
 Running it for a group? See the [facilitator guide](docs/facilitator_guide.md), the [quick checks](docs/quizzes.md)
@@ -56,7 +56,7 @@ Students go LLM → RAG → System Design → Agents → Evals → Security, so 
 and only those:
 
 - A **"⬅ From earlier tracks"** box opens every lab: one line per earlier concept, linked to the notebook that teaches
-  it. For example, in Lab 2: *Security 4 uses Evals 26 · Human labeling* (the labelled set the threshold is chosen
+  it. For example, in Lab 2: *Security 6 uses Evals 2 · Human labeling* (the labelled set the threshold is chosen
   from). Nothing is taught twice: click to revisit, or skip if you remember.
 - Concepts that are new in this track (content moderation, API key rotation) have no back-links.
 - The playground shows the same box on every tab.

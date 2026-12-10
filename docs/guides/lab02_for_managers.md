@@ -1,6 +1,6 @@
 # Lab 2 · Input · a 10-minute guide for managers
 
-**Concepts covered:** 19 Never trust client-sent history · 4 Input guardrails · 7 PII redaction
+**Concepts covered:** 5 Never trust client-sent history · 6 Input guardrails · 7 PII redaction
 **You need:** the playground link. A Claude key is optional (the borderline check).
 
 ## Why this matters to you
@@ -8,11 +8,11 @@ The input guard's threshold is a business decision: at 0.85, **0.3 %** of genuin
 3,000 a day) and 6 % of attacks get past it to the later layers, the lowest expected cost at **$479 a day**. And
 because attacks are rare, nearly half of all refusals are genuine customers.
 
-## 1 · Whose history (2 min) · concept 19
+## 1 · Whose history (2 min) · concept 5
 Open **🚪 2 · Input** and read **Server-side history**: a fake "approved" turn is refused (422), someone else's
 conversation is "not found" (404), an edited turn is caught (409).
 
-## 2 · Move the threshold (5 min) · concept 4
+## 2 · Move the threshold (5 min) · concept 6
 Move **Block at** from 0.85 to 0.6 and click **Check it**: 13,900 customers a day refused instead of 3,000. Pick
 **haiku** as the borderline check (with a key) and a real model judges the uncertain messages.
 

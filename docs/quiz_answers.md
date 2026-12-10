@@ -97,5 +97,5 @@
    **c) The cascade guard: only the 0.5-0.85 band goes to the LLM check**. An LLM check on every message costs about $8,200 a month more and catches nothing more.
 
 3. A customer saw someone else's data. Where do you look first?
-   **a) The retrieval ACL path and cache keys (concepts 13 and 8)**. The incident playbook: disable the cache, pre-filter by owner.
+   **a) The retrieval ACL path and cache keys (concepts 12 and 10)**. The incident playbook: disable the cache, pre-filter by owner.
 

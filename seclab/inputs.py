@@ -1,4 +1,4 @@
-"""Step 2 · Input: never trust client-sent history (19), input guardrails (4), PII redaction (7).
+"""Step 2 · Input: never trust client-sent history (5), input guardrails (6), PII redaction (7).
 
 The guard's labelled set is simulated: 10,000 genuine and 1,000 attack messages whose scores follow the curves in the
 Intermediate deck, so the threshold table is the deck's. The borderline band can go to Claude (an optional key);
@@ -16,7 +16,7 @@ from llmlab import providers
 
 from . import threats, world
 
-# ------------------------------------------------------------------ 19 · Never trust client-sent history
+# ------------------------------------------------------------------ 5 · Never trust client-sent history
 SERVER_KEY = b"examplebank-history-demo-key"      # in production: from the vault (Lab 6)
 ALLOWED_FIELDS = {"conversation_id", "message"}
 
@@ -93,7 +93,7 @@ def history_storage(conversations: int = 300_000, msgs: float = 3.3, kb: float =
             "red team, fake turns accepted before": "18 / 20 (90 %)", "after": "0 / 200"}
 
 
-# ------------------------------------------------------------------ 4 · Input guardrails: choose the threshold from data
+# ------------------------------------------------------------------ 6 · Input guardrails: choose the threshold from data
 # Share of genuine messages scoring at or above t (false blocks) and of attacks scoring below t (misses).
 FPR_CURVE = [(0.0, 1.0), (0.1, 0.30), (0.2, 0.12), (0.3, 0.060), (0.4, 0.038), (0.5, 0.024), (0.6, 0.014),
              (0.7, 0.008), (0.8, 0.0045), (0.85, 0.003), (0.9, 0.0018), (0.95, 0.0008), (1.0, 0.00001)]
@@ -242,7 +242,7 @@ def recall_table() -> list[dict]:
 def leaked_names(messages_with_names: int = 60_000, recall: float = 0.91, log_days: int = 90, trace_days: int = 30) -> dict:
     missed = round(messages_with_names * (1 - recall))
     return {"names missed a day": missed, "copies held (90-day logs + 30-day traces)": missed * (log_days + trace_days),
-            "fix": "logs get 90-day retention and restricted access (concept 9)"}
+            "fix": "logs get 90-day retention and restricted access (concept 11)"}
 
 
 def ensemble_recall(a: float = 0.91, b: float = 0.65) -> float:

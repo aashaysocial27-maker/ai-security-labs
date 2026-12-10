@@ -1,4 +1,4 @@
-"""Lab 2 · Input: never trust client-sent history (19), input guardrails (4), PII redaction (7)."""
+"""Lab 2 · Input: never trust client-sent history (5), input guardrails (6), PII redaction (7)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "02_input"
@@ -21,7 +21,7 @@ model, the logs or the traces see it.
     code('''from seclab import checks, inputs, world
 # What: Load the course helpers: checks, input tools and the bank's pretend world. Why: check what comes in before the model sees it.'''),
     md(f"""
-## Part A · Whose history is it? {concept_tag(19)}
+## Part A · Whose history is it? {concept_tag(5)}
 
 If the browser sends the conversation history, an attacker can send *any* history, including an assistant turn that
 says "Approved". The fix: the API accepts only a conversation ID and the new message; the server loads the turns,
@@ -35,7 +35,7 @@ Extra fields get **422**, someone else's conversation **404** (not 403: don't co
 **409**. Keeping history on the server costs about **5.9 GB a day**; in the red team, fake turns went from 18 of 20
 accepted to 0 of 200.
 
-## Part B · Choose the threshold from data {concept_tag(4)}
+## Part B · Choose the threshold from data {concept_tag(6)}
 
 The classifier gives each message a score from 0 to 1. Where do you draw the line? Not by feel: from a labelled set
 of 10,000 genuine messages and 1,000 attacks.

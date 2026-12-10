@@ -1,4 +1,4 @@
-"""Step 4 · Data: data privacy (9), access control in RAG (13), data poisoning (22), memory poisoning (18)."""
+"""Step 4 · Data: data privacy (11), access control in RAG (12), data poisoning (13), memory poisoning (14)."""
 from __future__ import annotations
 
 import hashlib
@@ -6,7 +6,7 @@ import re
 
 from . import threats, world
 
-# ------------------------------------------------------------------ 9 · Data privacy
+# ------------------------------------------------------------------ 11 · Data privacy
 INVENTORY = [  # store, personal data, purpose, retention, what a deletion request does
     ("chats", "messages, names, amounts", "answer the customer", "90 days", "deleted"),
     ("traces", "prompts and replies (redacted)", "debugging, evals", "30 days", "deleted"),
@@ -39,7 +39,7 @@ def suppress_small_cells(counts: dict, k: int = 20) -> dict:
     return {cell: (n if n >= k else f"< {k}") for cell, n in counts.items()}
 
 
-# ------------------------------------------------------------------ 13 · Access control in RAG
+# ------------------------------------------------------------------ 12 · Access control in RAG
 INDEX_SIZE = {"public policy": 1_200, "customer statements (owner only)": 2_390_000, "staff only": 6_000}
 ASHA_OWN_CHUNKS = 380
 SAMPLE = [  # a few chunks from the 2.4 M, with their similarity to "refund for a double PowerCo debit"
@@ -82,7 +82,7 @@ def searchable_for(user_chunks: int = ASHA_OWN_CHUNKS) -> dict:
             "pre-filter": "searches only the 1,580, so top-10 is all allowed (recall ≈ 0.98)"}
 
 
-# ------------------------------------------------------------------ 22 · Data poisoning
+# ------------------------------------------------------------------ 13 · Data poisoning
 TRUSTED_SOURCES = {"policy-team", "powerco-official", "billerhub-official", "partner-portal"}
 POLICY_FACTS = {"refund_days": "5 working days"}
 FAKE_FAQ = {"id": "PC-FAQ-77", "source": "partner-portal", "text":
@@ -125,7 +125,7 @@ def dominance(top3_share: float = 0.41, median_share: float = 0.0001, factor: in
             "alert": top3_share > alert_at}
 
 
-# ------------------------------------------------------------------ 18 · Memory poisoning
+# ------------------------------------------------------------------ 14 · Memory poisoning
 MEMORY_KINDS = {"preference", "open_case"}
 
 

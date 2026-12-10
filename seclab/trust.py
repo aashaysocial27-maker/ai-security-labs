@@ -1,11 +1,11 @@
-"""Step 6 · Secrets & trust: secrets management (14), API key rotation (20), MCP server trust (23)."""
+"""Step 6 · Secrets & trust: secrets management (19), API key rotation (20), MCP server trust (21)."""
 from __future__ import annotations
 
 import hashlib
 import json
 import re
 
-# ------------------------------------------------------------------ 14 · Secrets management
+# ------------------------------------------------------------------ 19 · Secrets management
 class Vault:
     """A toy vault: secrets readable only by the services a policy names; leases expire."""
 
@@ -96,7 +96,7 @@ def key_ages(max_age: int = 90, unused_days: int = 30) -> list[dict]:
     return out
 
 
-# ------------------------------------------------------------------ 23 · MCP server trust
+# ------------------------------------------------------------------ 21 · MCP server trust
 BILLERHUB = {  # what the BillerHub MCP server offers (version 2.0.3)
     "lookup_biller": "Look up a biller by name or ID. Returns the biller's ID, category and support contact.",
     "list_bills": "List a customer's bills from BillerHub.",

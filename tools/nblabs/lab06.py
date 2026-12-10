@@ -1,4 +1,4 @@
-"""Lab 6 · Secrets & trust: secrets management (14), API key rotation (20), MCP server trust (23)."""
+"""Lab 6 · Secrets & trust: secrets management (19), API key rotation (20), MCP server trust (21)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "06_secrets_and_trust"
@@ -21,7 +21,7 @@ third-party tools the assistant may load.
     code('''from seclab import checks, trust
 # What: Load the course helpers: checks and trust tools (secrets, keys, outside servers). Why: one leaked key or bad add-on can undo every other defence.'''),
     md(f"""
-## Part A · Keys live in the vault {concept_tag(14)}
+## Part A · Keys live in the vault {concept_tag(19)}
 
 A service reads only the secrets its policy names, on a lease that expires. The model never sees a key: it sees tool
 names and results.
@@ -84,7 +84,7 @@ the bigger lever. Rotation must also never break traffic, so it's dual-key:
     print("·", step)   # What: Print each step. Why: a checklist anyone can follow.
 display(pd.DataFrame(trust.key_ages()))   # What: Show how old each key is. Why: old keys are a bigger risk.'''),
     md(f"""
-## Part C · Which third-party tools may load? {concept_tag(23)}
+## Part C · Which third-party tools may load? {concept_tag(21)}
 
 BillerHub publishes an MCP server with 7 tools. The assistant needs one: `lookup_biller`. A gateway loads only what's
 on the allow-list, at the pinned version, with the description it was reviewed with (a hash).

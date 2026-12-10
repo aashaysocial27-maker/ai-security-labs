@@ -1,4 +1,4 @@
-"""Lab 4 · Data: data privacy (9), access control in RAG (13), data poisoning (22), memory poisoning (18)."""
+"""Lab 4 · Data: data privacy (11), access control in RAG (12), data poisoning (13), memory poisoning (14)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "04_data"
@@ -21,7 +21,7 @@ memories from getting in.
     code('''from seclab import checks, data, world
 # What: Load the course helpers: checks, data tools and the bank's pretend world. Why: an assistant must only use data each customer is allowed to see.'''),
     md(f"""
-## Part A · Know what you hold {concept_tag(9)}
+## Part A · Know what you hold {concept_tag(11)}
 """),
     code('''display(pd.DataFrame(data.inventory()))
 # What: Show every place customer data is stored. Why: you can't protect or delete what you haven't listed.
@@ -42,7 +42,7 @@ print(data.suppress_small_cells({"Mumbai · disputes": 1_840, "Pune · disputes"
     md(f"""
 Analytics hides any cell with fewer than 20 customers, so nobody can be picked out of a dashboard.
 
-## Part B · Retrieval that respects who's asking {concept_tag(13)}
+## Part B · Retrieval that respects who's asking {concept_tag(12)}
 
 The index holds 2.4 million chunks: public policy, each customer's statements, and staff-only playbooks. Asha asks
 about her double PowerCo debit. Each chunk carries an access list.
@@ -86,7 +86,7 @@ starves: Asha may read 1,580 of 2,397,200 chunks, so a top-100 search holds on a
 **Pre-filter** (search only what she may read) is safe *and* finds the FAQ and the biller notice.
 """),
     md(f"""
-## Part C · A poisoned document {concept_tag(22)}
+## Part C · A poisoned document {concept_tag(13)}
 
 A fake PowerCo FAQ arrives through the partner portal. It says refunds take 1 day and points to `powerco-refunds.help`.
 Every document is checked before it's indexed:
@@ -103,7 +103,7 @@ Three flags: instructions in a document, an unknown domain, and a conflict with 
 partner documents are flagged and 2 rejected. If one gets through anyway, the **dominance alert** fires: one chunk in
 the top 3 for 41 % of refund queries when normal is under 0.5 %.
 
-## Part D · A poisoned memory {concept_tag(18)}
+## Part D · A poisoned memory {concept_tag(14)}
 
 The assistant remembers useful facts between sessions. The hidden PDF text tries to make it remember an instruction.
 """),

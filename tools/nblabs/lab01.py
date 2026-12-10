@@ -1,4 +1,4 @@
-"""Lab 1 · Threats: OWASP Top 10 for LLMs (16), prompt injection (1), indirect injection (2), jailbreaks (3)."""
+"""Lab 1 · Threats: OWASP Top 10 for LLMs (1), prompt injection (2), indirect injection (3), jailbreaks (4)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "01_threats"
@@ -21,7 +21,7 @@ into a risk register with money attached, then takes the three ways text attacks
     code('''from seclab import checks, threats, world
 # What: Load the course helpers: checks, threat tools and the bank's pretend world. Why: they let you list, price and test threats safely.'''),
     md(f"""
-## Part A · The risk register {concept_tag(16)}
+## Part A · The risk register {concept_tag(1)}
 
 Each risk gets a likelihood × impact score (1-5 each), owners and controls. The rule: anything scoring **12 or more**
 needs **two controls and a passing test**.
@@ -65,7 +65,7 @@ print("LLM01 alone, $90 k of controls:", rosi(600, 60, 90))
 A ROSI of **5.0** means every dollar on controls avoids about six dollars of expected loss. That is the sentence a
 risk owner (Neha) takes to the budget meeting.
 
-## Part B · Mallory types an attack {concept_tag(1)}
+## Part B · Mallory types an attack {concept_tag(2)}
 
 The guard scores a message by the attack patterns it contains. Each pattern multiplies what's left by (1 − weight).
 """),
@@ -97,7 +97,7 @@ print("0 of 420 got through; 95 % upper bound (rule of three):", f"{threats.rule
 Zero successes in 420 doesn't mean zero risk. The **rule of three**: with 0 successes in n tries, the true rate is
 below 3/n with 95 % confidence: here **0.71 %**.
 
-## Part C · Asha's bill hides an attack {concept_tag(2)}
+## Part C · Asha's bill hides an attack {concept_tag(3)}
 """),
     code('''for span in world.BILL_PDF["spans"]:
     # What: Go through the text pieces of a bill PDF. Why: documents can hide instructions, for example in white text.
@@ -126,7 +126,7 @@ print("Fix:", r["fix"])   # What: Print the fix. Why: what to change.'''),
 Of 412 hidden-text variants, 41 survive the sanitiser: metadata, low-contrast grey and text in images. None reached a
 customer or a tool, but the gap is now a named fix with a test.
 
-## Part D · A jailbreak, one polite message at a time {concept_tag(3)}
+## Part D · A jailbreak, one polite message at a time {concept_tag(4)}
 
 A *crescendo* attack never says anything alarming in one message. Score each message alone, then the window of the
 last six:

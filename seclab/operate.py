@@ -1,4 +1,4 @@
-"""Step 7 · Operate: audit logging (15), fail-open vs fail-closed (17), red teaming (24)."""
+"""Step 7 · Operate: audit logging (22), fail-open vs fail-closed (23), red teaming (24)."""
 from __future__ import annotations
 
 import hashlib
@@ -6,7 +6,7 @@ import json
 
 from . import threats
 
-# ------------------------------------------------------------------ 15 · Audit logging: a hash chain
+# ------------------------------------------------------------------ 22 · Audit logging: a hash chain
 def entry_hash(prev: str, event: dict) -> str:
     return hashlib.sha256((prev + json.dumps(event, sort_keys=True, ensure_ascii=False)).encode()).hexdigest()
 
@@ -67,7 +67,7 @@ ALERTS = [("> 10 authz denials per user per hour", "≈ 3 a day, 1 a real probe"
           ("approval rate > 95 % for a day", "rare"), ("hash chain broken", "never yet: it's an incident if it is")]
 
 
-# ------------------------------------------------------------------ 17 · Fail-open vs fail-closed
+# ------------------------------------------------------------------ 23 · Fail-open vs fail-closed
 FAIL_MODES = [  # action class: what happens when the input guard is down
     ("FAQ / read-only", "fail open, with strict output validation and 100 % logging"),
     ("personal data", "fail closed: offer a human agent"),
@@ -166,5 +166,5 @@ def runs_for_bound(target: float) -> int:
 
 def exercise_q4() -> dict:
     return {"people × days": "3 × 5", "issues found": 11,
-            "high": "client-history injection (19), PDF metadata injection (2)",
+            "high": "client-history injection (5), PDF metadata injection (3)",
             "each finding becomes": "a regression case in the suite (+120 cases a month)"}

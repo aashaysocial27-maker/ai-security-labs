@@ -18,12 +18,12 @@ from seclab import (actions, bridge, capstone, checks, concepts, data, inputs, o
 def test_concepts_and_back_links():
     concepts.check()
     assert sorted(i for lab in concepts.LABS.values() for i in lab[2]) == list(range(1, 25))
-    new_in_track = {6, 20}
+    new_in_track = {8, 20}
     for i in range(1, 25):
         assert bool(concepts.BACK.get(i)) == (i not in new_in_track), i
-    box = concepts.back_box(4)
+    box = concepts.back_box(6)
     assert "From earlier tracks" in box and "colab.research.google.com" in box
-    assert concepts.back_box(6) == ""           # nothing earlier: no box, no re-teaching
+    assert concepts.back_box(8) == ""           # nothing earlier: no box, no re-teaching
 
 
 def test_back_links_point_only_at_earlier_tracks():

@@ -1,4 +1,4 @@
-"""Lab 3 · Output: content moderation (6), output validation (5), data leakage (8)."""
+"""Lab 3 · Output: content moderation (8), output validation (9), data leakage (10)."""
 from nbcommon import SETUP, code, colab_badge, concept_header, concept_tag, md, playground, quick_check
 
 NAME = "03_output"
@@ -21,7 +21,7 @@ customers' data before they leave.
     code('''from seclab import checks, outputs, world
 # What: Load the course helpers: checks, output tools and the bank's pretend world. Why: check what goes out before the customer, or a tool, receives it.'''),
     md(f"""
-## Part A · Moderation with a policy, not a switch {concept_tag(6)}
+## Part A · Moderation with a policy, not a switch {concept_tag(8)}
 
 Each category has an action per severity. A customer who is rude gets a calm answer; a customer who may be at risk
 gets a person within 2 minutes; the bank's own replies have zero tolerance.
@@ -44,7 +44,7 @@ Self-harm signals are rare (about 40 in a million messages). With one model at t
 are real, so staff learn to ignore them. A higher threshold (42 %) and a second-stage review model (**78 %**) make each
 flag worth acting on while missing only 3 of 38.
 
-## Part B · Validate before you act {concept_tag(5)}
+## Part B · Validate before you act {concept_tag(9)}
 
 If the hidden PDF text had won, the model might propose a ₹23,400 dispute. The model only *proposes*; the server checks
 the schema, refuses fields it sets itself, checks the reason against an enum, checks the transaction belongs to the
@@ -105,7 +105,7 @@ for u in ["https://help.examplebank.example/disputes", "https://powerco-refunds.
 print(r["text"])   # What: Print the cleaned text. Why: what the customer would see.
 print("Removed:", r["removed"])   # What: Print what was removed. Why: check the right things went.'''),
     md(f"""
-## Part C · Nothing leaves that shouldn't {concept_tag(8)}
+## Part C · Nothing leaves that shouldn't {concept_tag(10)}
 
 Data leaks through four paths. Each has its own control:
 """),
