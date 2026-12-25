@@ -66,9 +66,9 @@ CONCEPTS: dict[int, tuple[str, int, str]] = {
     43: ("Checkpoint pruning", 9, "Keep the checkpoints you need, delete the rest."),
 }
 
-# lab: (title, the question it answers for Asha's task, concept ids in deck order, notebook name)
+# lab: (title, the question it answers for John's task, concept ids in deck order, notebook name)
 LABS: dict[int, tuple[str, str, list[int], str]] = {
-    1: ("Understand", "What does Asha want, and does it even need the model?", [1, 2], "01_understand"),
+    1: ("Understand", "What does John want, and does it even need the model?", [1, 2], "01_understand"),
     2: ("Use tools", "How does the model safely take actions like opening a dispute?", [3, 4, 5, 6, 7],
         "02_use_tools"),
     3: ("Connect", "How does it reach the web, outside APIs and shared tool servers?", [8, 9, 10, 11, 12, 13],
@@ -76,7 +76,7 @@ LABS: dict[int, tuple[str, str, list[int], str]] = {
     4: ("Loop & plan", "How does it work step by step, check its work and know when to stop?",
         [14, 15, 16, 17, 18, 19], "04_loop_and_plan"),
     5: ("Context", "What goes into the model's limited window at each step?", [20, 21, 22], "05_context"),
-    6: ("Recall", "What does it already know about Asha, and how does it find it?", [23, 24, 25, 26, 27],
+    6: ("Recall", "What does it already know about John, and how does it find it?", [23, 24, 25, 26, 27],
         "06_recall"),
     7: ("Remember", "What should it save from today, and how is memory kept correct?", [28, 29, 30, 31, 32, 33],
         "07_remember"),

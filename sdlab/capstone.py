@@ -31,9 +31,9 @@ def cost_per_turn(design: traffic.Design, history_after: int = 150, cache_hit_sh
 def evaluate(design: traffic.Design, per_day: int = prices.TURNS_PER_DAY, seed: int = 0) -> dict:
     run = traffic.simulate(design, seed=seed)
     s = traffic.summary(run)
-    a = traffic.asha(run)
+    a = traffic.john(run)
     usd = cost_per_turn(design)
-    return {"design": design, "name": design.name, "salary day": s, "asha": a,
+    return {"design": design, "name": design.name, "salary day": s, "john": a,
             "breaker": traffic.breaker_log(run)[:3], "cost per turn": usd, "monthly": prices.monthly(usd, per_day),
             "per_day": per_day, "in flight at peak": prices.PEAK_PER_SECOND * 4,
             "triage": spend.gpu_vs_api(), "workers": spend.workers_needed()}
@@ -68,8 +68,8 @@ def summary(s: dict, base: dict | None = None, recommendation: str = "") -> str:
         "(target: under 1 s for 95%) |",
         f"| Errors shown to customers | {sd['errors']}" + (vs(b['errors']) if base else "") + " |",
         f"| Low-priority work shed | {sd['shed (low priority)']} |",
-        f"| Asha | {s['asha']['status']} via {s['asha']['provider'] or '-'}, first words in "
-        f"{sec(s['asha']['first words (s)'])} |",
+        f"| John | {s['john']['status']} via {s['john']['provider'] or '-'}, first words in "
+        f"{sec(s['john']['first words (s)'])} |",
         "",
         "| Cost | |",
         "|---|---|",

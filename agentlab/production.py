@@ -182,7 +182,7 @@ def _reflect(s, w):
 
 
 def _reply(s, w):
-    s["reply"] = f"Hi Asha, dispute {s['dispute']} is open. It will be refunded within 5 working days [POL-12 §3]."
+    s["reply"] = f"Hi John, dispute {s['dispute']} is open. It will be refunded within 5 working days [POL-12 §3]."
     return "END"
 
 
@@ -205,7 +205,7 @@ class Checkpoints:
         return rows[-1] if rows else None
 
 
-def run_graph(w: world.World | None = None, store: Checkpoints | None = None, run_id: str = "run-asha",
+def run_graph(w: world.World | None = None, store: Checkpoints | None = None, run_id: str = "run-john",
               resume: bool = False, keys: bool = True, crash_after: str | None = None,
               approval_limit: int = world.APPROVAL_LIMIT, amount_override: int | None = None,
               approved: bool | None = None) -> dict:
@@ -258,7 +258,7 @@ def crash_and_resume() -> list[dict]:
         disputes = [s for s in w.side_effects if s[0] == "dispute"]
         texts = [s for s in w.side_effects if s[0] == "sms"]
         rows.append({"after the crash": label, "nodes run again": len(again["visits"]),
-                     "disputes opened": len(disputes), "texts sent to Asha": len(texts),
+                     "disputes opened": len(disputes), "texts sent to John": len(texts),
                      "correct?": len(disputes) == 1 and len(texts) == 1})
     return rows
 
@@ -360,7 +360,7 @@ g.add_conditional_edges("act", next_after_act, ["act", "approve", "notify"])
 g.add_edge("approve", "act"); g.add_edge("notify", "reflect"); g.add_edge("reflect", "reply"); g.add_edge("reply", END)
 
 app = g.compile(checkpointer=PostgresSaver.from_conn_string(DB_URL))       # a checkpoint after every node
-cfg = {"configurable": {"thread_id": "run-asha"}}
+cfg = {"configurable": {"thread_id": "run-john"}}
 app.invoke({"step": 0}, cfg)                     # runs until done, or until interrupt()
 app.invoke(Command(resume="yes"), cfg)           # hours later, from any worker: carry on'''
 

@@ -84,9 +84,9 @@ Three questions per lab. Answers: [quiz_answers.md](quiz_answers.md).
 
 ## Lab 4
 
-1. Post-filtering a top-100 search when Asha may read 0.066 % of the index gives her about...
+1. Post-filtering a top-100 search when John may read 0.066 % of the index gives him about...
    - a) 100 chunks
-   - b) All of her chunks
+   - b) All of his chunks
    - c) 66 chunks
    - d) 0.07 allowed chunks: almost nothing useful
 

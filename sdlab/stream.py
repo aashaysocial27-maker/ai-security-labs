@@ -1,7 +1,7 @@
 """Step 5 · Stream back: streaming responses (SD 17) and time to first token (SD 18).
 
     from sdlab import stream
-    stream.ttft_budget()                 # Asha's 0.6 s, stage by stage
+    stream.ttft_budget()                 # John's 0.6 s, stage by stage
     stream.queue_curve()                 # how the queue grows as the provider gets busy
     stream.simulated()                   # a reply streamed vs all at once
     stream.real("haiku")                 # with a Claude key: a real streamed reply, timed
@@ -24,7 +24,7 @@ def queue_wait(utilisation: float, service: float = SERVICE_S) -> float:
 
 def ttft_budget(utilisation: float = 0.8, fresh: int = 1840, cached: int = 3000, network: float = 0.05,
                 gateway: float = 0.02, lookup: float = 0.15, prefill_tps: float = 15_000) -> list[dict]:
-    """Asha's time to first token, stage by stage (the Advanced deck: 0.6 s at peak with Provider B)."""
+    """John's time to first token, stage by stage (the Advanced deck: 0.6 s at peak with Provider B)."""
     rows = [("network (edge, TLS)", network, "SD 1, SD 2"), ("gateway: key, budget, route", gateway, "SD 4, 7, 5"),
             ("policy lookup (RAG)", lookup, "RAG track"),
             ("queue at the provider", queue_wait(utilisation), "SD 12, SD 19"),
@@ -43,18 +43,18 @@ def queue_curve(points=(0.3, 0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95, 0.98)) -> list
             for p in points]
 
 
-def simulated(reply: str = "Sorry about that, Asha. Duplicate bill payments are reversed within 5 working days "
+def simulated(reply: str = "Sorry about that, John. Duplicate bill payments are reversed within 5 working days "
               "[POL-12 §3]. I've opened request DR-4471 and you'll get an SMS when it's done.",
               first: float = 0.6, tokens_per_s: float = 38, tokens: int = 130) -> list[dict]:
-    """When Asha sees what: streamed word by word from 0.6 s, or nothing until the whole reply is ready."""
+    """When John sees what: streamed word by word from 0.6 s, or nothing until the whole reply is ready."""
     words = reply.split()
     per_word = tokens / len(words) / tokens_per_s
     done = first + tokens / tokens_per_s
     rows = []
     for t in (0.3, 0.6, 1.0, 2.0, 3.0, round(done, 1)):
         shown = 0 if t < first else min(len(words), int((t - first) / per_word) + 1)
-        rows.append({"time (s)": t, "streamed: Asha sees": " ".join(words[:shown]) or "(waiting)",
-                     "not streamed: Asha sees": reply if t >= done else "(spinning wheel)"})
+        rows.append({"time (s)": t, "streamed: John sees": " ".join(words[:shown]) or "(waiting)",
+                     "not streamed: John sees": reply if t >= done else "(spinning wheel)"})
     return rows
 
 

@@ -50,7 +50,7 @@ def write(sheet: dict) -> dict:
     """The writer (offline: a template; with a key, a small model). It may only use facts on the sheet."""
     trusted = [x for x in sheet["facts"] if x["source"] != "web"]
     by = {x["ref"]: x["claim"] for x in trusted}
-    reply = (f"Hi Asha, you were charged twice for your PowerCo bill on 2 December, and PowerCo has confirmed it "
+    reply = (f"Hi John, you were charged twice for your PowerCo bill on 2 December, and PowerCo has confirmed it "
              f"[{sheet['facts'][0]['ref']}, PW-5520]. "
              f"I've opened dispute {world.DISPUTE_ID} for the second payment [{world.DISPUTE_ID}]. "
              f"It will be refunded within 5 working days [POL-12 §3].")
@@ -160,7 +160,7 @@ def worth_it(n: int, workers: int = 4) -> dict:
 HANDOFF_NOTE = {"intent": "dispute.duplicate", "biller": "PowerCo", "amount_paise": 120000, "date": "2026-12-02",
                 "channel": "SMS"}
 
-FULL_HISTORY = ("Asha: " + world.ASHA + "\nFront desk: Let me look... " +
+FULL_HISTORY = ("John: " + world.JOHN + "\nFront desk: Let me look... " +
                 "\n".join(f"[tool] {d}" for d in world.DEBITS) * 6 + "\n[classifier] dispute.duplicate 0.94")
 
 AGENTS = {"front desk": ["disputes", "cards", "loans"], "disputes": ["cards", "person"],
@@ -195,8 +195,8 @@ def route(case: str, max_handoffs: int | None = 3, new_info_rule: bool = True) -
 
 def handoff_demo() -> dict:
     from . import understand
-    c = understand.classify(world.ASHA)
-    first_line = (f"Hi Asha, I'm looking at the two PowerCo payments of ₹{HANDOFF_NOTE['amount_paise'] // 100:,} "
+    c = understand.classify(world.JOHN)
+    first_line = (f"Hi John, I'm looking at the two PowerCo payments of ₹{HANDOFF_NOTE['amount_paise'] // 100:,} "
                   f"from 2 December now.")
     return {"front desk": f"{c['intent']} {c['confidence']:.2f} → transfer_to_disputes(note)", "note": HANDOFF_NOTE,
             "disputes says": first_line, "front desk waits?": "no: Disputes now owns the conversation",
@@ -204,9 +204,9 @@ def handoff_demo() -> dict:
 
 
 HANDOFF_VS_ORCHESTRATION = [
-    {"pattern": "handoff", "who talks to Asha after": "the specialist", "the first agent": "is done",
+    {"pattern": "handoff", "who talks to John after": "the specialist", "the first agent": "is done",
      "use when": "the specialist needs the user"},
-    {"pattern": "orchestrator-worker", "who talks to Asha after": "the orchestrator", "the first agent":
+    {"pattern": "orchestrator-worker", "who talks to John after": "the orchestrator", "the first agent":
      "waits, merges, replies", "use when": "the workers only need data"},
 ]
 

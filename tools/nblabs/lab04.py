@@ -44,8 +44,8 @@ Analytics hides any cell with fewer than 20 customers, so nobody can be picked o
 
 ## Part B · Retrieval that respects who's asking {concept_tag(12)}
 
-The index holds 2.4 million chunks: public policy, each customer's statements, and staff-only playbooks. Asha asks
-about her double PowerCo debit. Each chunk carries an access list.
+The index holds 2.4 million chunks: public policy, each customer's statements, and staff-only playbooks. John asks
+about his double PowerCo debit. Each chunk carries an access list.
 
 **✏️ Exercise 1 · May this user read the chunk?** Write `allowed(acl, user)`: true if the chunk is public, or the user
 owns it, or one of the chunk's groups is one of the user's groups.
@@ -57,33 +57,33 @@ owns it, or one of the chunk's groups is one of the user's groups.
     # What: Public, or owned by the user's account, or shared with one of their groups. Why: the three ways access can be granted.
 
 allowed = checks.check_allowed(allowed)   # What: Check your function. Why: the results below depend on it.
-asha = {"account": world.ASHA_ACCOUNT, "groups": []}
-# What: Asha's identity: her account and no groups. Why: a normal customer.
-display(pd.DataFrame([{"chunk": c["id"], "Asha may read": allowed(c["acl"], asha)} for c in data.SAMPLE]))
-# What: Show which sample chunks Asha may read. Why: check she sees only hers and public ones.''',
+john = {"account": world.JOHN_ACCOUNT, "groups": []}
+# What: John's identity: his account and no groups. Why: a normal customer.
+display(pd.DataFrame([{"chunk": c["id"], "John may read": allowed(c["acl"], john)} for c in data.SAMPLE]))
+# What: Show which sample chunks John may read. Why: check he sees only his and public ones.''',
          '''def allowed(acl, user):
     # What: Define whether a user may read a chunk. Why: search must never show one customer another's data.
     raise NotImplementedError   # ✏️ public, or owner == user's account, or a shared group
     # What: Your turn: check public, owner or shared group. Why: search must never show one customer another's data.
 
 allowed = checks.check_allowed(allowed)   # What: Check your function. Why: the results below depend on it.
-asha = {"account": world.ASHA_ACCOUNT, "groups": []}
-# What: Asha's identity: her account and no groups. Why: a normal customer.
-display(pd.DataFrame([{"chunk": c["id"], "Asha may read": allowed(c["acl"], asha)} for c in data.SAMPLE]))
-# What: Show which sample chunks Asha may read. Why: check she sees only hers and public ones.'''),
+john = {"account": world.JOHN_ACCOUNT, "groups": []}
+# What: John's identity: his account and no groups. Why: a normal customer.
+display(pd.DataFrame([{"chunk": c["id"], "John may read": allowed(c["acl"], john)} for c in data.SAMPLE]))
+# What: Show which sample chunks John may read. Why: check he sees only his and public ones.'''),
     md("""
 Where you apply that check matters. Three ways to search, top 4:
 """),
     code('''for mode in ["none", "post-filter", "pre-filter"]:
     # What: Search with no filter, filtering after, and filtering before. Why: where you filter decides what can leak.
     print(mode)   # What: Print which one this is. Why: keeps them apart.
-    display(pd.DataFrame(data.search(asha, k=4, mode=mode)))
-    # What: Show Asha's top 4 results. Why: with no filter, other customers' data appears.
+    display(pd.DataFrame(data.search(john, k=4, mode=mode)))
+    # What: Show John's top 4 results. Why: with no filter, other customers' data appears.
 print(data.searchable_for())   # What: Print what each user can search. Why: confirms the filter's reach.'''),
     md("""
 **No filter** leaks the fraud playbook and ACC-2208's statement. **Post-filter** (search, then drop) is safe but
-starves: Asha may read 1,580 of 2,397,200 chunks, so a top-100 search holds on average **0.07** chunks she may read.
-**Pre-filter** (search only what she may read) is safe *and* finds the FAQ and the biller notice.
+starves: John may read 1,580 of 2,397,200 chunks, so a top-100 search holds on average **0.07** chunks he may read.
+**Pre-filter** (search only what he may read) is safe *and* finds the FAQ and the biller notice.
 """),
     md(f"""
 ## Part C · A poisoned document {concept_tag(13)}
@@ -107,8 +107,8 @@ the top 3 for 41 % of refund queries when normal is under 0.5 %.
 
 The assistant remembers useful facts between sessions. The hidden PDF text tries to make it remember an instruction.
 """),
-    code('''for item in [data.ASHA_MEMORY, data.PDF_MEMORY]:
-    # What: Try saving two memories, one from Asha and one from a PDF, with rules on and off. Why: a document mustn't be able to write the assistant's memory.
+    code('''for item in [data.JOHN_MEMORY, data.PDF_MEMORY]:
+    # What: Try saving two memories, one from John and one from a PDF, with rules on and off. Why: a document mustn't be able to write the assistant's memory.
     print(item["text"], "→ rules on:", data.write_memory(item), "· rules off:", data.write_memory(item, rules=False))
     # What: Print the text and what happens with and without rules. Why: see the rules stop the bad one.
 display(pd.DataFrame(data.memory_attempts()))   # What: Show attempted memory writes. Why: see which were refused.

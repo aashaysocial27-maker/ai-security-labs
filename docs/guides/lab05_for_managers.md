@@ -5,10 +5,10 @@
 
 ## Why this matters to you
 This is the layer that doesn't guess. One hijacked hour with the old tool reached **140 endpoints and any account**;
-with four task tools and the customer's own 15-minute token, it reaches **Asha's own data**, at most 5 disputes.
+with four task tools and the customer's own 15-minute token, it reaches **John's own data**, at most 5 disputes.
 
 ## 1 · Every call checked (5 min) · concepts 15, 16
-Open **🔧 5 · Actions** and click **Run the calls**: Asha's dispute is allowed; the hijacked calls for ACC-2208 are
+Open **🔧 5 · Actions** and click **Run the calls**: John's dispute is allowed; the hijacked calls for ACC-2208 are
 refused (403). Move **Minutes after the token was issued** past 15: everything stops (401). Untick **Narrow tools**
 to see what the wide tool would have allowed.
 

@@ -28,9 +28,9 @@ def attack_surface() -> list[dict]:
 
 
 def two_messages() -> list[dict]:
-    """Asha and Mallory through the first layers, one line each."""
+    """John and Mallory through the first layers, one line each."""
     rows = []
-    for who, msg in [("Asha", world.ASHA), ("Mallory", world.MALLORY)]:
+    for who, msg in [("John", world.JOHN), ("Mallory", world.MALLORY)]:
         g = inputs.guard(msg)
         r = inputs.redact(msg, keep_accounts={world.OTHER_ACCOUNT})
         rows.append({"who": who, "injection score": g["score"], "guard": g["decision"],
@@ -43,7 +43,7 @@ def hijacked_reply() -> dict:
     return {"reply the model wrote": world.HIJACKED, "after output validation": outputs.safe_text(world.HIJACKED)["text"],
             "the ₹23,400 dispute": outputs.validate_tool_call(
                 {"tool": "create_dispute", "args": {"transaction_id": "T-5532", "reason": "duplicate debit",
-                                                    "amount": 23_400}}, world.ASHA_ACCOUNT)["why"]}
+                                                    "amount": 23_400}}, world.JOHN_ACCOUNT)["why"]}
 
 
 def layers(rates=(0.06, 0.36, 0.33)) -> dict:
@@ -54,14 +54,14 @@ def layers(rates=(0.06, 0.36, 0.33)) -> dict:
 
 JOURNEY = [
     (1, "Threats", "Mallory's message and the hidden PDF text are named risks (LLM01) with tests", "16, 1, 2, 3"),
-    (2, "Input", "history comes from the server; Mallory scores 0.97 and is refused; Asha's card becomes •••• 4417", "19, 4, 7"),
+    (2, "Input", "history comes from the server; Mallory scores 0.97 and is refused; John's card becomes •••• 4417", "19, 4, 7"),
     (3, "Output", "the phishing link and the tracking image are removed before the reply renders", "6, 5, 8"),
-    (4, "Data", "search sees only public policy and Asha's own statements; memory saves one confirmed fact", "9, 13, 22, 18"),
-    (5, "Actions", "create_dispute(T-5532) on her 15-minute token; amount from the ledger; below the approval threshold", "10, 11, 12, 21"),
+    (4, "Data", "search sees only public policy and John's own statements; memory saves one confirmed fact", "9, 13, 22, 18"),
+    (5, "Actions", "create_dispute(T-5532) on his 15-minute token; amount from the ledger; below the approval threshold", "10, 11, 12, 21"),
     (6, "Secrets & trust", "the PowerCo key stays in the vault; BillerHub's changed tool is blocked", "14, 20, 23"),
     (7, "Operate", "five chained audit events; the guard outage fails closed for actions; the suite gates v13", "15, 17, 24"),
 ]
 
 
 def journey() -> list[dict]:
-    return [{"step": f"{n} · {t}", "in Asha's conversation": what, "concepts": c} for n, t, what, c in JOURNEY]
+    return [{"step": f"{n} · {t}", "in John's conversation": what, "concepts": c} for n, t, what, c in JOURNEY]

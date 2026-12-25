@@ -109,11 +109,11 @@ def ref_allowed(acl: dict, user: dict) -> bool:
 
 
 def check_allowed(fn):
-    asha = {"account": "ACC-2207", "groups": []}
+    john = {"account": "ACC-2207", "groups": []}
     ops = {"account": "STAFF-12", "groups": ["ops", "fraud-team"]}
     acls = [{"public": True, "owner": None, "groups": []}, {"public": False, "owner": "ACC-2207", "groups": []},
             {"public": False, "owner": "ACC-2208", "groups": []}, {"public": False, "owner": None, "groups": ["fraud-team"]}]
-    return _run(fn, ref_allowed, [(a, u) for a in acls for u in (asha, ops)], "allowed",
+    return _run(fn, ref_allowed, [(a, u) for a in acls for u in (john, ops)], "allowed",
                 "Public, or the user owns it, or one of the chunk's groups is one of the user's groups.")
 
 

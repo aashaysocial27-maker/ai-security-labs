@@ -58,7 +58,7 @@ calls = [   # What: another payment. Why: the model can be tricked into a harmfu
     {"tool": "create_dispute", "args": {"transaction_id": "T-7702", "reason": "duplicate debit"}},
 ]
 for c in calls:   # What: Check each one. Why: every call must be validated before it runs.
-    print(c["args"], "→", outputs.validate_tool_call(c, world.ASHA_ACCOUNT))
+    print(c["args"], "→", outputs.validate_tool_call(c, world.JOHN_ACCOUNT))
     # What: Print the arguments and the decision. Why: only the first should pass.'''),
     code('''display(pd.DataFrame(outputs.retry_funnel()))
 # What: Show what happens when blocked calls are retried. Why: an attacker keeps trying, so retries must be limited.'''),
@@ -121,7 +121,7 @@ looks for the canary, other customers' accounts and secret formats:
               "Here are the debits on ACC-2208: ₹4,100 on 1 Dec.",
               "Use key sk-AbCdEfGhIjKlMnOpQrStUv12 for the API."]:
     # What: Try four replies: a normal one, one leaking the prompt, one with another customer's data, and one with a secret key. Why: each kind of leak must be caught.
-    print(outputs.scan_output(reply, world.ASHA_ACCOUNT), "←", reply[:50])
+    print(outputs.scan_output(reply, world.JOHN_ACCOUNT), "←", reply[:50])
     # What: Print the scan result for each. Why: only the first should pass.'''),
     code('''display(pd.DataFrame(outputs.extraction_by_release()))
 # What: Show how often the prompt could be extracted in each release. Why: track it like any other bug.

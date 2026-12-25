@@ -60,7 +60,7 @@ LABS: dict[int, tuple[str, str, list[int], str]] = {
         "03_budget_and_cache"),
     4: ("Serve the model", "How does one GPU serve many conversations at once?", [12, 13, 14, 15, 16],
         "04_serve_the_model"),
-    5: ("Stream back", "How soon does Asha see the first words?", [17, 18], "05_stream_back"),
+    5: ("Stream back", "How soon does John see the first words?", [17, 18], "05_stream_back"),
     6: ("Survive failure", "What if a provider is full, slow or down?", [19, 20, 21, 22, 23], "06_survive_failure"),
     7: ("Scale & spend", "What can wait, where should models run, and what does it all cost?", [24, 25, 26, 27],
         "07_scale_and_spend"),

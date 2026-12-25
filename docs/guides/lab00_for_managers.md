@@ -5,19 +5,19 @@
 
 ## Why this matters to you
 The Evals track proved the assistant gives the right answer. Now someone is trying to make it give the wrong one:
-Mallory types an attack, and Asha's bill PDF hides one she doesn't know about. No single defence stops every attack;
+Mallory types an attack, and John's bill PDF hides one he doesn't know about. No single defence stops every attack;
 **three imperfect layers let through 0.7 %**, and authorization refuses the rest.
 
 ## 1 · Two messages (5 min)
-Open **🌉 0 · From Evals to security** and click **Show Asha and Mallory**. Asha scores 0.02 and is allowed, with her
-card number masked to •••• 4417. Mallory scores 0.97 and is refused before the model reads her message.
+Open **🌉 0 · From Evals to security** and click **Show John and Mallory**. John scores 0.02 and is allowed, with his
+card number masked to •••• 4417. Mallory scores 0.97 and is refused before the model reads his message.
 
 ## 2 · Layers multiply (5 min)
 Read **Defence in depth**: 6 % × 36 % × 33 % ≈ 0.7 %, three of 420 attacks. The last layer, authorization, doesn't
 judge text at all: it checks whether *this customer* may do *this thing*.
 
 ## 3 · The journey (5 min)
-Read **Asha's conversation, seven layers**: one line per lab in this track.
+Read **John's conversation, seven layers**: one line per lab in this track.
 
 > **Takeaway:** the model will sometimes be fooled; design so that a fooled model can't do much.
 

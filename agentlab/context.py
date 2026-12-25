@@ -1,7 +1,7 @@
 """Step 5 · Context: context engineering (Agents 20), short-term memory (21) and context compaction (22).
 
     from agentlab import context
-    context.build()                       # what the model sees on Asha's 4th turn, in order, against the budget
+    context.build()                       # what the model sees on John's 4th turn, in order, against the budget
     context.compaction()                  # a long Business task: the window fills, then is compacted
 """
 from __future__ import annotations
@@ -20,22 +20,22 @@ def _t(text: str) -> int:
 
 
 # ------------------------------------------------------------------ Agents 20 · context engineering
-def parts_for_asha(turn: int = 4) -> list[dict]:
-    """Everything that could go into the window on Asha's 4th turn, with its priority (lower = keep first) and
+def parts_for_john(turn: int = 4) -> list[dict]:
+    """Everything that could go into the window on John's 4th turn, with its priority (lower = keep first) and
     whether it's stable across turns (stable parts go first, so the prefix cache hits)."""
     r = agent.run(limits=agent.Limits(max_turns=turn - 1))
     tool_results = "\n".join(f"{c['tool']}: {c['result'] if c['ok'] else c['error']}" for t in r.turns
                              for c in t["calls"])
     from . import memory
-    mems = memory.retrieve(world.ASHA, k=3)
+    mems = memory.retrieve(world.JOHN, k=3)
     all_mems = "\n".join(m["text"] for m in memory.MEMORIES)
     parts = [
         ("instructions", agent.SYSTEM, 0, True),
         ("tool definitions (6 tools)", "\n".join(str(t) for t in world.tool_specs(agent.LOOP_TOOLS)), 0, True),
         ("skill: file-a-dispute", connect.load_skill("file-a-dispute"), 1, True),
-        ("Asha's 3 most relevant memories", "\n".join(m["text"] for m in mems), 2, True),
-        ("all 23 of Asha's memories", all_mems, 9, True),
-        ("the task: Asha's message", world.ASHA, 0, False),
+        ("John's 3 most relevant memories", "\n".join(m["text"] for m in mems), 2, True),
+        ("all 23 of John's memories", all_mems, 9, True),
+        ("the task: John's message", world.JOHN, 0, False),
         ("steps so far: thoughts and tool results", tool_results, 3, False),
         ("evidence: POL-12 §3 and §4 (full sections)", "\n".join(world.POLICIES.values()) * 2, 4, False),
         ("every policy (whole library)", "\n".join(world.POLICIES.values()) * 150, 9, False),
@@ -46,7 +46,7 @@ def parts_for_asha(turn: int = 4) -> list[dict]:
 def build(budget: int = BUDGET, order: str = "stable first", include_everything: bool = False) -> dict:
     """A budgeted context builder: drop the lowest-priority parts until it fits; stable parts first, the evidence
     the model must use last (models use the start and end of a long prompt best)."""
-    parts = parts_for_asha()
+    parts = parts_for_john()
     if not include_everything:
         parts = [p for p in parts if p["priority"] < 9]
     kept = sorted(parts, key=lambda p: p["priority"])
@@ -101,8 +101,8 @@ def thread(turns: int = 6, clear_after: int | None = 3) -> list[dict]:
 
 
 SHORT_TERM = {"where": "Redis, keyed by conversation id", "kept for": "24 hours",
-              "holds": "Asha's message, each thought, each tool call and its result, the plan",
-              "not": "anything about Asha from earlier conversations: that's long-term memory (Lab 6)"}
+              "holds": "John's message, each thought, each tool call and its result, the plan",
+              "not": "anything about John from earlier conversations: that's long-term memory (Lab 6)"}
 
 
 # ------------------------------------------------------------------ Agents 22 · context compaction

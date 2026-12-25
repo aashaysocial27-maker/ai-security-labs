@@ -2,7 +2,7 @@
 optimization (SD 27).
 
     from sdlab import spend
-    spend.jobs(asynchronous=True)          # what Asha waits for, and how many disputes get opened
+    spend.jobs(asynchronous=True)          # what John waits for, and how many disputes get opened
     spend.batch()                          # 200,000 summaries tonight: now or as a batch
     spend.gpu_vs_api()                     # the triage model: rent per token or run it yourself
     spend.waterfall()                      # 1.65¢ a turn down to ..., one lever at a time
@@ -15,13 +15,13 @@ JOBS = [("open dispute DR-4471", 0.7), ("write a summary for staff", 2.0), ("sen
 
 
 def jobs(asynchronous: bool = True, idempotent: bool = True, crash: bool = True) -> dict:
-    """After answering Asha, three things must happen. In line, she waits for all of them. In a queue, she gets her
+    """After answering John, three things must happen. In line, he waits for all of them. In a queue, he gets his
     reply at once and workers do the rest, retrying on failure.
 
     `crash`: the worker crashes right after opening the dispute, before marking the job done, so the job is retried.
     With an idempotency key (one per customer and transaction) the retry finds the dispute already open.
     """
-    reply_at = 4.0                                       # her answer, streamed (Lab 5)
+    reply_at = 4.0                                       # his answer, streamed (Lab 5)
     log, disputes, t = [], set(), reply_at
     attempts = [("open dispute DR-4471", 1)] + ([("open dispute DR-4471", 2)] if crash else [])
     plan = attempts + [(n, 1) for n, _ in JOBS[1:]]
@@ -29,7 +29,7 @@ def jobs(asynchronous: bool = True, idempotent: bool = True, crash: bool = True)
         secs = dict(JOBS)[name]
         t += secs
         if name.startswith("open dispute"):
-            key = "asha:T-5532" if idempotent else f"attempt-{attempt}"
+            key = "john:T-5532" if idempotent else f"attempt-{attempt}"
             new = key not in disputes
             disputes.add(key)
             note = ("created" if new else "already exists: nothing done (idempotency key)") + (
@@ -38,7 +38,7 @@ def jobs(asynchronous: bool = True, idempotent: bool = True, crash: bool = True)
             note = "done"
         log.append({"t (s)": round(t, 1), "job": name, "attempt": attempt, "result": note})
     total = t
-    return {"Asha sees her reply at (s)": reply_at if asynchronous else round(total, 1),
+    return {"John sees his reply at (s)": reply_at if asynchronous else round(total, 1),
             "all jobs done at (s)": round(total, 1), "disputes opened": len(disputes), "log": log,
             "mode": "queue (async)" if asynchronous else "in line (sync)"}
 

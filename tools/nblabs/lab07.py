@@ -25,8 +25,8 @@ when a defence is down, and runs a red-team suite that gates every release.
 Each audit entry's hash covers the event *and the previous hash*, so changing any entry breaks the chain from there
 on. Every few entries the latest hash is anchored outside (a KMS-signed record).
 """),
-    code('''log = operate.asha_log()
-# What: Get the audit log of Asha's case. Why: a record of every action, for investigations and regulators.
+    code('''log = operate.john_log()
+# What: Get the audit log of John's case. Why: a record of every action, for investigations and regulators.
 display(pd.DataFrame([{"n": e["n"], **e["event"], "prev": e["prev"], "hash": e["hash"][:12]} for e in log.entries]))
 # What: Show each entry with the previous hash and its own. Why: each entry is chained to the last, so edits show.
 print("anchors:", [(n, h[:12]) for n, h in log.anchors], "· chain intact:", log.verify() is None)

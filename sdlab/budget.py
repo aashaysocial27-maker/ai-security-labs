@@ -2,7 +2,7 @@
 semantic caching (SD 10) and single-flight locks (SD 11).
 
     from sdlab import budget
-    budget.assemble("summary")                 # Asha's prompt, part by part, against the 8,000-token budget
+    budget.assemble("summary")                 # John's prompt, part by part, against the 8,000-token budget
     budget.prefix_order()                       # stable part first, or not: what the cache saves
     budget.SemanticCache().evaluate(0.9)        # hits, and wrong answers served from cache
     budget.single_flight(300)                   # 300 identical questions in one second
@@ -23,17 +23,17 @@ INSTRUCTIONS = ("You are ExampleBank's HelpDesk assistant. Answer only from the 
 
 
 def yesterday(turns: int = 25) -> list[str]:
-    """Asha's 25 turns yesterday about card limits (made up, as everything here)."""
+    """John's 25 turns yesterday about card limits (made up, as everything here)."""
     lines = []
     for i in range(turns):
-        lines.append(f"Asha: What is the daily limit for card payments abroad, and can I raise it for my trip, "
+        lines.append(f"John: What is the daily limit for card payments abroad, and can I raise it for my trip, "
                      f"question {i + 1}?" if i % 2 == 0 else
                      f"HelpDesk: Your card's international daily limit is ₹50,000; you can raise it to ₹2,00,000 "
                      f"in the app under Cards > Limits for up to 30 days [faq-21-v1-s2]. (turn {i + 1})")
     return lines
 
 
-SUMMARY = ("Earlier (2 Dec): Asha asked about card limits abroad for a trip; told the limit is ₹50,000 a day and "
+SUMMARY = ("Earlier (2 Dec): John asked about card limits abroad for a trip; told the limit is ₹50,000 a day and "
            "can be raised in the app for up to 30 days [faq-21-v1-s2].")
 
 
@@ -45,7 +45,7 @@ def _policy(question: str, k: int = 2) -> list[str]:
 
 def assemble(strategy: str = "summary", question: str = "I was charged twice for my electricity bill. Can I get "
              "a refund?", instructions_tokens: int = 3000, limit: int = REQUEST_LIMIT["input"]) -> dict:
-    """Build Asha's prompt. Strategies: everything (all 25 old turns, whole policy), last 4 turns, summary
+    """Build John's prompt. Strategies: everything (all 25 old turns, whole policy), last 4 turns, summary
     (a 150-token summary of old turns and the 2 policy sections that answer)."""
     old = yesterday()
     if strategy == "everything":

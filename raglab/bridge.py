@@ -1,7 +1,7 @@
 """Lab 0 · From LLM to RAG: why the LLM track's tools aren't enough for ExampleBank's 2,400 documents.
 
     from raglab import bridge
-    bridge.four_ways(bridge.ASHA)          # LLM alone · whole library · LLM capstone · RAG: answers side by side
+    bridge.four_ways(bridge.JOHN)          # LLM alone · whole library · LLM capstone · RAG: answers side by side
     bridge.cost_table("haiku")             # tokens, context window and cost a month for each way
 """
 from __future__ import annotations
@@ -10,10 +10,10 @@ from llmlab import models, providers, tokens
 
 from . import pipeline as P
 
-ASHA = "I was charged twice for my electricity bill. How long will the refund take?"
-ASHA_FOLLOW_UP = "and will I be told?"
-POWERCO_STORY = ("Asha's electricity bill is from PowerCo, the energy company the LLM track's assistant worked for. "
-                 "She paid it twice from her ExampleBank account, so this time she asks her bank.")
+JOHN = "I was charged twice for my electricity bill. How long will the refund take?"
+JOHN_FOLLOW_UP = "and will I be told?"
+POWERCO_STORY = ("John's electricity bill is from PowerCo, the energy company the LLM track's assistant worked for. "
+                 "He paid it twice from his ExampleBank account, so this time he asks his bank.")
 REAL_LIBRARY = 2400          # documents in ExampleBank's real library (the decks' numbers)
 REAL_CHUNKS = 30_000         # ...cut into about 30,000 chunks of about 120 words (160 tokens)
 CHUNK_TOKENS = 160
@@ -38,7 +38,7 @@ def ways(model: str = "haiku") -> dict:
             "4 · RAG: chunks, hybrid search, filters, rerank": P.TUNED}
 
 
-def four_ways(question: str = ASHA, model: str = "haiku", session: dict | None = None) -> list[dict]:
+def four_ways(question: str = JOHN, model: str = "haiku", session: dict | None = None) -> list[dict]:
     """The same question answered four ways, with what each read and what it cost."""
     from . import answer as A
     rows = []

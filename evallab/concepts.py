@@ -65,7 +65,7 @@ CONCEPTS: dict[int, tuple[str, int, str]] = {
     33: ("Model drift", 9, "Notice when the model's behaviour changes even though your prompt and data did not."),
 }
 
-# lab: (title, the question it answers for Asha's conversation, concept ids in deck order, notebook name)
+# lab: (title, the question it answers for John's conversation, concept ids in deck order, notebook name)
 LABS: dict[int, tuple[str, str, list[int], str]] = {
     1: ("Test set", "What should we test, and what does a good answer look like?", [1, 2, 3, 4], "01_test_set"),
     2: ("Score", "How do we score thousands of answers, and can we trust the scorer?", [5, 6, 7, 8], "02_score"),

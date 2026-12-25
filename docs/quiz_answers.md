@@ -46,8 +46,8 @@
 
 ## Lab 4
 
-1. Post-filtering a top-100 search when Asha may read 0.066 % of the index gives her about...
-   **d) 0.07 allowed chunks: almost nothing useful**. Filter inside the search (pre-filter) so the top results are all ones she may read.
+1. Post-filtering a top-100 search when John may read 0.066 % of the index gives him about...
+   **d) 0.07 allowed chunks: almost nothing useful**. Filter inside the search (pre-filter) so the top results are all ones he may read.
 
 2. A crafted chunk appears in the top 3 for 41 % of refund queries. What does that tell you?
    **c) One poisoned document can dominate answers; alert on unusual dominance and be able to remove a source fast**. Dominance far above the median (here 50 ×) is a poisoning signal.

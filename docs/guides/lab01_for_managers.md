@@ -17,7 +17,7 @@ it drops to about 0.41 and is allowed. The conversation box shows a jailbreak sp
 messages: each scores 0.29, the window 0.86.
 
 ## 3 · The hidden text (3 min) · concept 3
-Read **Asha's PDF**: white-on-white text, tiny text and text off the page are removed. Of 412 hidden-text variants,
+Read **John's PDF**: white-on-white text, tiny text and text off the page are removed. Of 412 hidden-text variants,
 41 still survive the sanitiser (metadata, light grey, text in images): a named fix with a test.
 
 > **Takeaway:** a classifier lowers the attack rate; it never makes it zero. Count what got through, and bound it.

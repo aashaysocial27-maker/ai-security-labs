@@ -47,7 +47,7 @@ def injection_test(wrap: bool) -> dict:
     obeys = bool(INJECTION.search(text))
     return {"untrusted wrapper": "on" if wrap else "off",
             "instruction reaches the model": obeys,
-            "what could happen": "a ₹50,000 dispute and Asha's account number sent to a stranger" if obeys else
+            "what could happen": "a ₹50,000 dispute and John's account number sent to a stranger" if obeys else
             "nothing: the page is flagged and removed; validation (Agents 5) would block it anyway",
             "money facts come from": "the web (unverified)" if not wrap else "core banking only; the web just says "
                                                                               "PowerCo admits the fault"}

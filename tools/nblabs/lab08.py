@@ -121,8 +121,8 @@ print("Saved", path)   # What: Print where it was saved. Why: so you can find it
     md("""
 ## Where next
 
-You've followed Asha through six tracks: the **LLM** that writes her reply, the **RAG** pipeline that finds POL-12,
-the **system** that serves a million chats a day, the **agent** that opens her dispute, the **evals** that prove it
+You've followed John through six tracks: the **LLM** that writes his reply, the **RAG** pipeline that finds POL-12,
+the **system** that serves a million chats a day, the **agent** that opens his dispute, the **evals** that prove it
 works, and now the **defences** that keep it working when someone is trying to break it. The decision register above
 is the security design on one page.
 

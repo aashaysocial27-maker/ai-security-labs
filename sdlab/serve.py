@@ -133,11 +133,11 @@ def speculative_grid(alphas=(0.3, 0.5, 0.7, 0.9), ks=(1, 2, 4, 8)) -> list[dict]
     return [{"alpha": a} | {f"k={k}": speculative(a, k)["speed-up"] for k in ks} for a in alphas]
 
 
-REPLY = "Sorry about that , Asha . Duplicate bill payments are reversed within 5 working days of your report ."
+REPLY = "Sorry about that , John . Duplicate bill payments are reversed within 5 working days of your report ."
 
 
 def speculative_trace(alpha: float = 0.7, k: int = 4, seed: int = 1) -> list[dict]:
-    """Asha's reply written with a draft model: each big step keeps the right guesses and fixes the first wrong one."""
+    """John's reply written with a draft model: each big step keeps the right guesses and fixes the first wrong one."""
     rnd = random.Random(seed)
     words, i, rows = REPLY.split(), 0, []
     while i < len(words):

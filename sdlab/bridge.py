@@ -3,13 +3,13 @@
     from sdlab import bridge
     bridge.from_rag()              # what the RAG track measured per answer, and what that means at scale
     bridge.salary_day()            # 09:00 on salary day: a naive app vs a designed system
-    bridge.asha_trace()            # Asha's request through every step, with the concepts behind each number
+    bridge.john_trace()            # John's request through every step, with the concepts behind each number
 """
 from __future__ import annotations
 
 from . import prices, traffic
 
-ASHA = "I was charged twice for my electricity bill. Can I get a refund?"
+JOHN = "I was charged twice for my electricity bill. Can I get a refund?"
 STORY = ("In the RAG track, HelpDesk learned to find the right policy and cite it. Now it has to do that for a "
          "million chat turns a day, and at 09:00 on salary day, the busiest minute of the month, Provider A stops "
          "answering.")
@@ -44,11 +44,11 @@ def salary_day(seed: int = 0) -> dict:
     naive, designed = traffic.simulate(traffic.NAIVE, seed=seed), traffic.simulate(traffic.DESIGNED, seed=seed)
     return {"summary": [traffic.summary(naive), traffic.summary(designed)],
             "timeline": {"naive": traffic.timeline(naive), "designed": traffic.timeline(designed)},
-            "asha": {"naive": traffic.asha(naive), "designed": traffic.asha(designed)}}
+            "john": {"naive": traffic.john(naive), "designed": traffic.john(designed)}}
 
 
-def asha_trace() -> list[dict]:
-    """Asha's turn at 09:01, stage by stage (the Advanced deck's capstone), with the concepts behind each number
+def john_trace() -> list[dict]:
+    """John's turn at 09:01, stage by stage (the Advanced deck's capstone), with the concepts behind each number
     and the earlier concepts they build on."""
     return [
         {"stage": "edge + network", "what happens": "chat screen from the Mumbai edge; request to the least-busy "
@@ -63,7 +63,7 @@ def asha_trace() -> list[dict]:
          "time": "0 ms", "SD": "9, 15, 8, 7", "earlier": "LLM 1"},
         {"stage": "queue + read prompt", "what happens": "B is 80% busy: 260 ms queue; 1,840 fresh tokens read",
          "time": "380 ms", "SD": "21, 4", "earlier": "LLM 16"},
-        {"stage": "first words", "what happens": "streamed: 'Sorry about that, Asha...'", "time": "0.6 s",
+        {"stage": "first words", "what happens": "streamed: 'Sorry about that, John...'", "time": "0.6 s",
          "SD": "3, 4", "earlier": "LLM 14"},
         {"stage": "after the reply", "what happens": "dispute DR-4471 and the SMS queued; summary in tonight's batch",
          "time": "-", "SD": "10, 27", "earlier": "RAG 17"},

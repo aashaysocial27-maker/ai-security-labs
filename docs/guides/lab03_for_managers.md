@@ -5,7 +5,7 @@
 
 ## Why this matters to you
 The model only *proposes*. The ₹23,400 dispute the hidden text asked for is refused because the amount comes from
-the ledger; the phishing link and the image that carries Asha's data out are removed before the reply renders.
+the ledger; the phishing link and the image that carries John's data out are removed before the reply renders.
 
 ## 1 · Validate (4 min) · concept 9
 Open **📤 3 · Output** and click **Validate**. The reply loses its link and its image; the dispute with an amount set

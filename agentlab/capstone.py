@@ -3,7 +3,7 @@
 
     from agentlab import capstone
     d = capstone.Design()                          # the deck's design
-    capstone.budget(d)                             # Asha's task, stage by stage
+    capstone.budget(d)                             # John's task, stage by stage
     capstone.plan(d)                               # $ a day, component by component
     capstone.save(d)                               # agent_design.json
 """
@@ -32,7 +32,7 @@ TASK_BUDGET = {"seconds_p95": 12.0, "cents": 6.0}
 
 
 def budget(d: Design | None = None) -> list[dict]:
-    """Asha's task: time along the critical path and cost, stage by stage."""
+    """John's task: time along the critical path and cost, stage by stage."""
     d = d or Design()
     loop_c = agent.loop_cost(cached_share=0.8 if d.prompt_cache else 0.0) * 100
     lookups = 1.5 if d.parallel_lookups else 2.5
@@ -50,16 +50,16 @@ def budget(d: Design | None = None) -> list[dict]:
     total_c = sum(r[2] for r in rows)
     crash_extra = 0.0 if d.checkpoints else d.crash_rate * loop_c       # rerun from the start after a crash
     out = [{"stage": s, "seconds": round(t, 2), "cost (¢)": round(c, 2), "concepts": k} for s, t, c, k in rows]
-    out.append({"stage": "Total for Asha", "seconds": round(total_s, 1), "cost (¢)": round(total_c + crash_extra, 2),
+    out.append({"stage": "Total for John", "seconds": round(total_s, 1), "cost (¢)": round(total_c + crash_extra, 2),
                 "concepts": ""})
-    out.append({"stage": "Afterwards: memory job (off her path)", "seconds": 1.5, "cost (¢)": 0.1,
+    out.append({"stage": "Afterwards: memory job (off his path)", "seconds": 1.5, "cost (¢)": 0.1,
                 "concepts": "32, 29, 30, 31"})
     return out
 
 
 def within_budget(d: Design | None = None) -> dict:
     b = budget(d)
-    total = next(r for r in b if r["stage"] == "Total for Asha")
+    total = next(r for r in b if r["stage"] == "Total for John")
     return {"seconds": total["seconds"], "≤ 12 s": total["seconds"] <= TASK_BUDGET["seconds_p95"],
             "cost (¢)": total["cost (¢)"], "≤ 6¢": total["cost (¢)"] <= TASK_BUDGET["cents"]}
 

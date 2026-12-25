@@ -2,7 +2,7 @@
 
 The files HelpDesk actually ingests (raglab/data/sources/) are rendered from these by tools/make_sources.py,
 with the mess real files have: PDF page headers and footers, two columns, hyphenated line breaks, flattened
-tables, HTML navigation and cookie banners. ExampleBank, PowerCo, Asha and every policy here are invented for
+tables, HTML navigation and cookie banners. ExampleBank, PowerCo, John and every policy here are invented for
 teaching; numbers are illustrative.
 
 Each document: id, title, version, status (active / superseded / draft), audience (customer / internal),

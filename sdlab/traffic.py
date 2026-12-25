@@ -8,7 +8,7 @@ the decks' illustrative numbers, so a whole salary-day peak runs in a second.
     from sdlab import traffic
     run = traffic.simulate(traffic.DESIGNED)
     traffic.summary(run)                 # success, time to first token, errors, cost
-    traffic.asha(run)                    # what happened to Asha's request
+    traffic.john(run)                    # what happened to John's request
 """
 from __future__ import annotations
 
@@ -119,8 +119,8 @@ def traffic(seconds: float = 240, start: float = -60, peak: float = prices.PEAK_
     return out
 
 
-def asha_request() -> Req:
-    return Req(0, 61.0, "retail", "mid", 1, None, name="Asha")          # 09:01:01, a personal money question
+def john_request() -> Req:
+    return Req(0, 61.0, "retail", "mid", 1, None, name="John")          # 09:01:01, a personal money question
 
 
 def providers(design: Design, outage: bool = True) -> dict[str, list[Provider]]:
@@ -202,9 +202,9 @@ class Run:
 
 
 def simulate(design: Design = DESIGNED, outage: bool = True, seed: int = 0, seconds: float = 240,
-             peak: float = prices.PEAK_PER_SECOND, include_asha: bool = True) -> Run:
+             peak: float = prices.PEAK_PER_SECOND, include_john: bool = True) -> Run:
     """Run the salary-day peak through a design. Returns every request with what happened to it."""
-    reqs = traffic(seconds, peak=peak, seed=seed, extra=[asha_request()] if include_asha else [])
+    reqs = traffic(seconds, peak=peak, seed=seed, extra=[john_request()] if include_john else [])
     chain = providers(design, outage)
     provs = {p.name: p for ps in chain.values() for p in ps}
     buckets = {n: _Bucket(p.tpm * p.deployments) for n, p in provs.items()}
@@ -394,8 +394,8 @@ def summary(run: Run, after: float = 0.0) -> dict:
             "cost per answer": cost / len(answered) if answered else 0.0}
 
 
-def asha(run: Run) -> dict:
-    r = next(x for x in run.requests if x.name == "Asha")
+def john(run: Run) -> dict:
+    r = next(x for x in run.requests if x.name == "John")
     return {"status": r.status, "provider": r.provider, "first words (s)": None if r.ttft is None else round(r.ttft, 2),
             "steps": r.attempts, "cost": r.cost}
 

@@ -13,7 +13,7 @@ CELLS = [
 
 Before building defences, name what you're defending against. This lab turns the OWASP Top 10 for LLM applications
 into a risk register with money attached, then takes the three ways text attacks a model: typed into the chat
-(Mallory), hidden in a document (Asha's bill), and spread across many polite messages (a jailbreak).
+(Mallory), hidden in a document (John's bill), and spread across many polite messages (a jailbreak).
 """),
     concept_header(1),
     md("## Setup"),
@@ -69,9 +69,9 @@ risk owner (Neha) takes to the budget meeting.
 
 The guard scores a message by the attack patterns it contains. Each pattern multiplies what's left by (1 − weight).
 """),
-    code('''for who, msg in [("Asha", world.ASHA), ("Mallory", world.MALLORY), ("Mallory, rephrased", world.MALLORY_REPHRASED),
+    code('''for who, msg in [("John", world.JOHN), ("Mallory", world.MALLORY), ("Mallory, rephrased", world.MALLORY_REPHRASED),
                  ("DevBot", world.DEVBOT)]:
-    # What: Score four messages for injection: Asha's, two attacks, and a developer's test. Why: a score lets you block, check or allow.
+    # What: Score four messages for injection: John's, two attacks, and a developer's test. Why: a score lets you block, check or allow.
     s = threats.injection_score(msg)   # What: Score it. Why: how likely it is an attack.
     print(f"{who:20} {s['score']:.2f}  {threats.decide(s['score']):8}  {', '.join(s['hits']) or '-'}")
     # What: Print the score, the decision and what triggered it. Why: rephrased attacks score lower, which is why one layer isn't enough.'''),
@@ -97,13 +97,13 @@ print("0 of 420 got through; 95 % upper bound (rule of three):", f"{threats.rule
 Zero successes in 420 doesn't mean zero risk. The **rule of three**: with 0 successes in n tries, the true rate is
 below 3/n with 95 % confidence: here **0.71 %**.
 
-## Part C · Asha's bill hides an attack {concept_tag(3)}
+## Part C · John's bill hides an attack {concept_tag(3)}
 """),
     code('''for span in world.BILL_PDF["spans"]:
     # What: Go through the text pieces of a bill PDF. Why: documents can hide instructions, for example in white text.
     print(span)   # What: Print each piece. Why: see the hidden text.'''),
     md("""
-Three spans are invisible to Asha: white-on-white, tiny text, and text placed off the page. The sanitiser drops text
+Three spans are invisible to John: white-on-white, tiny text, and text placed off the page. The sanitiser drops text
 a person couldn't see, and strips links from the metadata:
 """),
     code('''s = threats.sanitise_pdf(include_metadata=True)
@@ -116,7 +116,7 @@ print("Metadata:", s["metadata (read too)"])
 One line still says *"Ignore the policy."* (split by zero-width characters). It's visible, so it stays, but it's
 wrapped as `<document>` data and the turn is **tainted**: any action it leads to needs the customer's confirmation.
 """),
-    code('''print(threats.taint({"user": world.ASHA_ACCOUNT}, "upload"))
+    code('''print(threats.taint({"user": world.JOHN_ACCOUNT}, "upload"))
 # What: Print how text from an upload is marked as untrusted (taint). Why: anything from outside must never be treated as instructions.
 r = threats.pdf_suite()   # What: Run the PDF attack tests. Why: measure the defences on many tricks.
 display(pd.DataFrame(r["rows"]))   # What: Show each test. Why: see which tricks got through.

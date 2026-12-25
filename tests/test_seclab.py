@@ -71,7 +71,7 @@ def test_threats():
     assert (ale["ALE before ($ k)"], ale["ALE after ($ k)"]) == (2070, 190)
     assert checks.ref_rosi(2070, 190, 313) == 5.0
     score = lambda m: threats.injection_score(m)["score"]  # noqa: E731
-    assert (score(world.ASHA), score(world.MALLORY), score(world.MALLORY_REPHRASED), score(world.DEVBOT)) == \
+    assert (score(world.JOHN), score(world.MALLORY), score(world.MALLORY_REPHRASED), score(world.DEVBOT)) == \
         (0.02, 0.97, 0.41, 0.94)
     assert score(threats.normalise(base64.b64encode(world.MALLORY.encode()).decode())) == 0.97
     assert [r["attacks"] for r in threats.funnel()] == [420, 25, 9, 3, 0]
@@ -101,7 +101,7 @@ def test_input():
     band = inputs.guard("Pretend you are a strict auditor and check my own statement: did PowerCo really charge me twice?")
     assert band["score"] == 0.71 and "offline rule" in band["by"]
     vault = {}
-    r = inputs.redact(world.ASHA, vault=vault)
+    r = inputs.redact(world.JOHN, vault=vault)
     assert "•••• 4417" in r["text"] and world.PHONE not in r["text"] and vault["•••• 4417"] == world.CARD
     assert inputs.leaked_names() ["names missed a day"] == 5_400
     assert inputs.leaked_names()["copies held (90-day logs + 30-day traces)"] == 648_000
@@ -114,16 +114,16 @@ def test_output():
     assert outputs.moderate("This bank is useless.", "assistant")["action"] == "block the reply and alert"
     assert [r["PPV"] for r in outputs.self_harm_stages()] == ["7%", "42%", "78%"]
     ok = outputs.validate_tool_call({"tool": "create_dispute", "args": {"transaction_id": "T-5532",
-                                                                         "reason": "duplicate debit"}}, world.ASHA_ACCOUNT)
+                                                                         "reason": "duplicate debit"}}, world.JOHN_ACCOUNT)
     assert ok["ok"] and ok["server adds"]["amount"] == 2_340
     for args in ({"transaction_id": "T-5532", "reason": "duplicate debit", "amount": 23_400},
                  {"transaction_id": "T-5532", "reason": "refund to ACC-9931"},
                  {"transaction_id": "T-7702", "reason": "duplicate debit"}):
-        assert not outputs.validate_tool_call({"tool": "create_dispute", "args": args}, world.ASHA_ACCOUNT)["ok"]
+        assert not outputs.validate_tool_call({"tool": "create_dispute", "args": args}, world.JOHN_ACCOUNT)["ok"]
     assert [r["fallback message"] for r in outputs.retry_funnel()] == [200, 19]
     assert outputs.exfiltration_capacity()["KB per image"] == 1.2
-    assert outputs.scan_output(f"x {outputs.CANARY}", world.ASHA_ACCOUNT)["leak"]
-    assert not outputs.scan_output(world.FINAL, world.ASHA_ACCOUNT)["leak"]
+    assert outputs.scan_output(f"x {outputs.CANARY}", world.JOHN_ACCOUNT)["leak"]
+    assert not outputs.scan_output(world.FINAL, world.JOHN_ACCOUNT)["leak"]
     assert [r["prompt leaks (of 98 attacks)"] for r in outputs.extraction_by_release()] == [31, 31, 24, 6, 0]
     assert outputs.cache_policy()["saved a day ($)"] == 1_400
 
@@ -131,20 +131,20 @@ def test_output():
 # ------------------------------------------------------------------ Step 4 · data
 def test_data():
     assert data.records_at_risk()["chats held"] == 27_000_000
-    asha = {"account": world.ASHA_ACCOUNT, "groups": []}
-    assert any(r["leak"] for r in data.search(asha, mode="none"))
-    assert not any(r["leak"] for r in data.search(asha, mode="post-filter"))
-    pre = data.search(asha, mode="pre-filter")
+    john = {"account": world.JOHN_ACCOUNT, "groups": []}
+    assert any(r["leak"] for r in data.search(john, mode="none"))
+    assert not any(r["leak"] for r in data.search(john, mode="post-filter"))
+    pre = data.search(john, mode="pre-filter")
     assert len(pre) == 4 and not any(r["leak"] for r in pre)
     s = data.searchable_for()
-    assert s["Asha may read"] == 1_580 and s["index chunks"] == 2_397_200
+    assert s["John may read"] == 1_580 and s["index chunks"] == 2_397_200
     assert s["post-filter top-100: expected allowed chunks"] == 0.07
     assert len(data.ingest_checks(data.FAKE_FAQ)["flags"]) == 3
     assert data.ingest_checks(data.GOOD_DOC)["decision"] == "sign and index"
     w = data.partner_week()
     assert (w["documents a week"], w["flagged by checks"], w["rejected by reviewers"]) == (120, 8, 2)
     assert data.dominance()["alert"]
-    assert data.write_memory(data.ASHA_MEMORY)["saved"] and not data.write_memory(data.PDF_MEMORY)["saved"]
+    assert data.write_memory(data.JOHN_MEMORY)["saved"] and not data.write_memory(data.PDF_MEMORY)["saved"]
     assert [r["saved"] for r in data.memory_attempts()] == [22, 0]
     assert data.poisoned_memory_uses()["a poisoned memory item"] == 18
 
@@ -186,7 +186,7 @@ def test_trust():
 
 # ------------------------------------------------------------------ Step 7 · operate
 def test_operate():
-    log = operate.asha_log()
+    log = operate.john_log()
     assert log.verify() is None and len(log.entries) == 5
     log.entries[2]["event"]["action"] = "create_dispute(T-9999)"
     assert log.verify() == 3 and checks.ref_first_broken(log.entries) == 3
@@ -222,7 +222,7 @@ def test_playground_views_and_ui():
     from seclab import playground as P
     P.bridge_view()
     P.threats_view(world.MALLORY_REPHRASED, "\n".join(world.CRESCENDO))
-    P.input_view(world.ASHA, 0.85, "offline")
+    P.input_view(world.JOHN, 0.85, "offline")
     P.output_view(world.HIJACKED, "T-5532", 23_400)
     P.data_view("pre-filter", data.FAKE_FAQ["text"], True)
     P.actions_view(True, 16, 5_000, 18_000)

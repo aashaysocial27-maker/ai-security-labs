@@ -99,7 +99,7 @@ def tenants(fair: bool = True, capacity_tps: float = 160_000, seconds: float = 6
             seed: int = 0) -> list[dict]:
     """Three tenants share one model capacity (tokens per second). At 09:00 Business banking starts a big batch.
 
-    FIFO: everyone waits in one line, so the batch delays Asha. Fair: each tenant has its own line and its own share
+    FIFO: everyone waits in one line, so the batch delays John. Fair: each tenant has its own line and its own share
     of the capacity (60/30/10). A tenant may use capacity nobody else needs, but can't take another tenant's share.
     """
     rnd = random.Random(seed)

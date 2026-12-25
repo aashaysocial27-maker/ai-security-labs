@@ -65,9 +65,9 @@ QUIZ = {
          "38 true flags against 500 false. Rare categories need care, not just a threshold."),
     ],
     4: [
-        ("Post-filtering a top-100 search when Asha may read 0.066 % of the index gives her about...",
-         ["0.07 allowed chunks: almost nothing useful", "66 chunks", "100 chunks", "All of her chunks"], "a",
-         "Filter inside the search (pre-filter) so the top results are all ones she may read."),
+        ("Post-filtering a top-100 search when John may read 0.066 % of the index gives him about...",
+         ["0.07 allowed chunks: almost nothing useful", "66 chunks", "100 chunks", "All of his chunks"], "a",
+         "Filter inside the search (pre-filter) so the top results are all ones he may read."),
         ("A crafted chunk appears in the top 3 for 41 % of refund queries. What does that tell you?",
          ["One poisoned document can dominate answers; alert on unusual dominance and be able to remove a source fast",
           "It's the best document", "Nothing: ranking is random", "Delete the index"], "a",

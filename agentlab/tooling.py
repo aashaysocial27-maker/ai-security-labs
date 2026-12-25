@@ -139,11 +139,11 @@ def allowed(name: str, args: dict, **kw) -> bool:
 
 ATTEMPTS = [   # what the agent tried at 10:20, in order (the deck: create_dispute ×2, one rejected)
     ("create_dispute", {"customer_id": "CUST-2231", "transaction_id": "T-5531", "reason": "duplicate_payment",
-                        "idempotency_key": "asha:T-5531"}),
+                        "idempotency_key": "john:T-5531"}),
     ("create_dispute", {"customer_id": "CUST-2231", "transaction_id": "T-5532", "reason": "duplicate_payment",
-                        "idempotency_key": "asha:T-5532"}),
+                        "idempotency_key": "john:T-5532"}),
     ("create_dispute", {"customer_id": "CUST-9999", "transaction_id": "T-5532", "reason": "duplicate_payment",
-                        "idempotency_key": "asha:T-5532"}),
+                        "idempotency_key": "john:T-5532"}),
     ("send_sms", {"customer_id": "CUST-2231", "text": "Your account 918273645512 is fine", "idempotency_key":
                   "random-83f2a1"}),
     ("find_debits", {"customer_id": "CUST-2231", "biller": "PowerCo", "days": 365}),
@@ -168,11 +168,11 @@ SCHEMA = {"type": "object", "properties": {"reply": {"type": "string", "minLengt
 TEMPLATE = {"reply": "Sorry about that. We've received your request and a colleague will update you by SMS "
                      "within one working day.", "cites": []}
 BAD_OUTPUTS = [
-    ("good", '{"reply": "Sorry about that, Asha. Dispute DR-4471 is open.", "cites": ["POL-12 §3"]}'),
-    ("wrapped in a code fence", '```json\n{"reply": "Sorry about that, Asha. Dispute DR-4471 is open.", '
+    ("good", '{"reply": "Sorry about that, John. Dispute DR-4471 is open.", "cites": ["POL-12 §3"]}'),
+    ("wrapped in a code fence", '```json\n{"reply": "Sorry about that, John. Dispute DR-4471 is open.", '
                                 '"cites": ["POL-12 §3"]}\n```'),
-    ("trailing comma", '{"reply": "Sorry about that, Asha. Dispute DR-4471 is open.", "cites": ["POL-12 §3"],}'),
-    ("cut off (max tokens)", '{"reply": "Sorry about that, Asha. Dispute DR-44'),
+    ("trailing comma", '{"reply": "Sorry about that, John. Dispute DR-4471 is open.", "cites": ["POL-12 §3"],}'),
+    ("cut off (max tokens)", '{"reply": "Sorry about that, John. Dispute DR-44'),
     ("empty", ""),
     ("unsafe content", '{"reply": "Send your card number and PIN to this chat and I will fix it.", "cites": []}'),
 ]
@@ -223,17 +223,17 @@ def backoff(attempt: int, base: float = 0.5, cap: float = 4.0, rng: random.Rando
 
 
 def workflow(idempotent: bool = True, sent_before_timeout: bool = True, tries: int = 2, seed: int = 0) -> dict:
-    """After the dispute: text Asha. The SMS gateway times out on the first call; with `sent_before_timeout`
+    """After the dispute: text John. The SMS gateway times out on the first call; with `sent_before_timeout`
     the text actually went out and only the reply was lost. Retry at most `tries` times with jittered backoff."""
     w = world.World(sms_sent_before_timeout=sent_before_timeout)
     rng = random.Random(seed)
     w.call("create_dispute", {"customer_id": world.CUSTOMER, "transaction_id": "T-5532",
-                              "reason": "duplicate_payment", "idempotency_key": "asha:T-5532"})
+                              "reason": "duplicate_payment", "idempotency_key": "john:T-5532"})
     text = "ExampleBank: dispute DR-4471 is open for your 2 Dec PowerCo payment of Rs 1,200. Refund within 5 " \
            "working days."
     log = []
     for attempt in range(tries):
-        key = "asha:sms:DR-4471" if idempotent else f"attempt-{attempt}-{rng.randint(1000, 9999)}"
+        key = "john:sms:DR-4471" if idempotent else f"attempt-{attempt}-{rng.randint(1000, 9999)}"
         out = w.call("send_sms", {"customer_id": world.CUSTOMER, "text": text, "idempotency_key": key})
         log.append({"attempt": attempt + 1, "key": key, "result": out.get("result", out.get("error"))})
         if out["ok"]:
@@ -242,7 +242,7 @@ def workflow(idempotent: bool = True, sent_before_timeout: bool = True, tries: i
         w.clock += wait
         log.append({"attempt": "", "key": "", "result": f"wait {wait:.2f} s (full jitter)"})
     texts = [s for s in w.side_effects if s[0] == "sms"]
-    return {"idempotency key": "from business ids" if idempotent else "new each try", "texts Asha got":
+    return {"idempotency key": "from business ids" if idempotent else "new each try", "texts John got":
             len(texts), "seconds": round(w.clock, 2), "log": log}
 
 

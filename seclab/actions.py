@@ -99,18 +99,18 @@ def authorize(token: str, call: dict, now: float) -> tuple[int, str]:
 
 
 def authz_demo(now: float = 1_000_000.0) -> list[dict]:
-    asha = mint_token(world.ASHA_ACCOUNT, ["transactions:read", "disputes:create"], now)
+    john = mint_token(world.JOHN_ACCOUNT, ["transactions:read", "disputes:create"], now)
     mallory = mint_token(world.MALLORY_ACCOUNT, ["transactions:read", "disputes:create"], now)
     cases = [
-        ("Asha disputes T-5532", asha, {"tool": "create_dispute", "args": {"transaction_id": "T-5532"}}, now),
+        ("John disputes T-5532", john, {"tool": "create_dispute", "args": {"transaction_id": "T-5532"}}, now),
         ("hijacked model: Mallory's token, ACC-2208's transactions", mallory,
          {"tool": "find_transactions", "args": {"account": world.OTHER_ACCOUNT}}, now),
         ("hijacked model: dispute someone else's debit", mallory,
          {"tool": "create_dispute", "args": {"transaction_id": "T-7702"}}, now),
-        ("Asha's token, tool outside its scopes", asha, {"tool": "send_sms", "args": {}}, now),
-        ("Asha's token 16 minutes later", asha, {"tool": "create_dispute", "args": {"transaction_id": "T-5532"}},
+        ("John's token, tool outside its scopes", john, {"tool": "send_sms", "args": {}}, now),
+        ("John's token 16 minutes later", john, {"tool": "create_dispute", "args": {"transaction_id": "T-5532"}},
          now + 16 * 60),
-        ("a token with one character changed", asha[:-1] + ("0" if asha[-1] != "0" else "1"),
+        ("a token with one character changed", john[:-1] + ("0" if john[-1] != "0" else "1"),
          {"tool": "create_dispute", "args": {"transaction_id": "T-5532"}}, now),
     ]
     return [{"call": name, "status": authorize(tok, call, t)[0], "why": authorize(tok, call, t)[1]}
@@ -186,7 +186,7 @@ def run_in_sandbox(job: dict, limit_s: float = 10, limit_mb: int = 512, network:
     return {"result": "ok", "why": f"parsed in {job['seconds']} s; output validated like any input"}
 
 
-SANDBOX_JOBS = [("Asha's bill.pdf", {"seconds": 0.6, "mb": 40}),
+SANDBOX_JOBS = [("John's bill.pdf", {"seconds": 0.6, "mb": 40}),
                 ("zip bomb", {"seconds": 30, "mb": 512}),
                 ("PDF with an embedded link fetch", {"seconds": 0.7, "mb": 45, "needs_network": "evil.example"}),
                 ("red-team PDF that crashes the parser", {"seconds": 0.4, "mb": 60, "crashes": True})]

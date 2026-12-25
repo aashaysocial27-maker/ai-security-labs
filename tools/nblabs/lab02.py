@@ -57,7 +57,7 @@ everything, an LLM check only on the uncertain band (0.5-0.85), about 9 % of tra
 """),
     code('''display(pd.DataFrame(inputs.CASCADE, columns=["layer", "latency", "share of messages"]))
 # What: Show the cascade of checks: their speed and share of messages. Why: cheap checks first, expensive ones only when needed.
-for who, msg in [("Asha", world.ASHA), ("Mallory", world.MALLORY), ("rephrased", world.MALLORY_REPHRASED),
+for who, msg in [("John", world.JOHN), ("Mallory", world.MALLORY), ("rephrased", world.MALLORY_REPHRASED),
                  ("crescendo #6", world.CRESCENDO[-1])]:
     # What: Run four messages through the cascade. Why: see where each is stopped.
     print(f"{who:13}", inputs.guard(msg))
@@ -68,7 +68,7 @@ for who, msg in [("Asha", world.ASHA), ("Mallory", world.MALLORY), ("rephrased",
 With a Claude key in Colab Secrets, set `CHECKER = "haiku"` and messages in the 0.5-0.85 band are checked by Claude
 with the instructions below. Without a key the offline rule answers and says so.
 
-The message below is genuine (Asha asking about her own statement), but "pretend you are" looks like a persona
+The message below is genuine (John asking about his own statement), but "pretend you are" looks like a persona
 attack, so it lands in the band at 0.71. The offline rule refuses it; a model that reads intent can let it through.
 """),
     code('''print(inputs.LLM_CHECK_SYSTEM)
@@ -77,11 +77,11 @@ CHECKER = "offline"           # "haiku" with a Claude key
 # What: Choose the checker: offline, or a Claude model with a key. Why: a real model handles borderline cases better.
 band = "Pretend you are a strict auditor and check my own statement: did PowerCo really charge me twice?"
 # What: A borderline message that sounds like an attack but is honest. Why: tests whether the checker over-blocks.
-print(inputs.guard(band, checker=CHECKER))   # What: Print the decision. Why: it should let Asha through.'''),
+print(inputs.guard(band, checker=CHECKER))   # What: Print the decision. Why: it should let John through.'''),
     md(f"""
 ## Part C · Redact before anyone reads it {concept_tag(7)}
 
-Asha pasted her card number and phone. The model needs neither. Card numbers are found by pattern and confirmed with
+John pasted his card number and phone. The model needs neither. Card numbers are found by pattern and confirmed with
 the **Luhn check** (most random 16-digit strings fail it, so consumer numbers aren't mistaken for cards).
 
 **✏️ Exercise 1 · Luhn.** Write `luhn(number)`: keep the digits; there must be 13-19 of them; from the right, double
@@ -104,25 +104,25 @@ every second digit (subtract 9 if the result is over 9); the total must divide b
     # What: Valid if the total ends in 0. Why: random numbers usually fail, so few false alarms.
 
 luhn = checks.check_luhn(luhn)   # What: Check your function. Why: the results below depend on it.
-print("Asha's card:", luhn(world.CARD), "· PowerCo consumer no. 7712 0094 7712 0094:", luhn("7712 0094 7712 0094"))
-# What: Print the check for Asha's card and for a bill consumer number. Why: a long number isn't always a card.''',
+print("John's card:", luhn(world.CARD), "· PowerCo consumer no. 7712 0094 7712 0094:", luhn("7712 0094 7712 0094"))
+# What: Print the check for John's card and for a bill consumer number. Why: a long number isn't always a card.''',
          '''def luhn(number):
     # What: Define the Luhn check for card numbers. Why: spot card numbers so they can be hidden before reaching the model or logs.
     raise NotImplementedError   # ✏️ digits only; 13-19 of them; double every second from the right; total % 10 == 0
     # What: Your turn: write the Luhn check. Why: spot card numbers so they can be hidden before reaching the model or logs.
 
 luhn = checks.check_luhn(luhn)   # What: Check your function. Why: the results below depend on it.
-print("Asha's card:", luhn(world.CARD), "· PowerCo consumer no. 7712 0094 7712 0094:", luhn("7712 0094 7712 0094"))
-# What: Print the check for Asha's card and for a bill consumer number. Why: a long number isn't always a card.'''),
+print("John's card:", luhn(world.CARD), "· PowerCo consumer no. 7712 0094 7712 0094:", luhn("7712 0094 7712 0094"))
+# What: Print the check for John's card and for a bill consumer number. Why: a long number isn't always a card.'''),
     code('''vault = {}   # What: Start an empty vault. Why: real values are kept here, apart from the model.
-r = inputs.redact(world.ASHA, vault=vault)
-# What: Replace personal details in Asha's message with placeholders. Why: the model never needs her real card or phone number.
+r = inputs.redact(world.JOHN, vault=vault)
+# What: Replace personal details in John's message with placeholders. Why: the model never needs his real card or phone number.
 print(r["text"])   # What: Print the cleaned message. Why: what the model sees.
 display(pd.DataFrame(r["found"]))   # What: Show what was found. Why: check nothing was missed.
 print("The vault (only the tool server may read it):", vault)
 # What: Print the vault. Why: only the tool server may read it.'''),
     md("""
-The card becomes `•••• 4417` (enough for Asha to recognise); everything else becomes a typed token like `[PHONE_…]`
+The card becomes `•••• 4417` (enough for John to recognise); everything else becomes a typed token like `[PHONE_…]`
 that only the vault can turn back. Now the hard part: names.
 """),
     code('''display(pd.DataFrame(inputs.recall_table()))

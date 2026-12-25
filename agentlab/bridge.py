@@ -3,7 +3,7 @@
     from agentlab import bridge
     bridge.chatbot_vs_agent()            # one call that answers vs a loop that acts
     bridge.in_flight()                   # Little's law: 10.4 tasks/s × 9 s ≈ 94 runs in flight
-    bridge.journey()                     # Asha's task, step by step, with the lab that teaches each part
+    bridge.journey()                     # John's task, step by step, with the lab that teaches each part
 """
 from __future__ import annotations
 
@@ -11,15 +11,15 @@ from . import agent, understand, world
 
 
 def chatbot_vs_agent() -> list[dict]:
-    """Asha's message through last track's HelpDesk (one grounded answer) and through this track's agent."""
+    """John's message through last track's HelpDesk (one grounded answer) and through this track's agent."""
     r = agent.run()
     g = agent.goal_check(r)
     return [
         {"": "RAG + System Design HelpDesk", "model calls": 1, "tools": 0, "seconds": 2.6, "cost": "≈ 0.9¢",
-         "what Asha gets": "how to raise a dispute, with a citation", "money moved": "no: she still has to act",
+         "what John gets": "how to raise a dispute, with a citation", "money moved": "no: he still has to act",
          "can go wrong": "a wrong answer"},
         {"": "agent (this track)", "model calls": len(r.turns), "tools": r.tool_calls, "seconds": r.seconds,
-         "cost": f"{r.usd * 100:.1f}¢", "what Asha gets": f"dispute {world.DISPUTE_ID} opened, SMS sent, reply",
+         "cost": f"{r.usd * 100:.1f}¢", "what John gets": f"dispute {world.DISPUTE_ID} opened, SMS sent, reply",
          "money moved": "yes: a refund is on its way" if g["task done"] else "no",
          "can go wrong": "a wrong action: the wrong payment disputed, two texts, a promise the policy doesn't make"},
     ]
@@ -39,8 +39,8 @@ def peak_agent_rate(messages_per_day: int = 1_000_000, agent_share: float = 0.30
 
 
 def journey() -> list[dict]:
-    """Asha's task in the order it happens, and the lab that teaches each part."""
-    c = understand.classify(world.ASHA)
+    """John's task in the order it happens, and the lab that teaches each part."""
+    c = understand.classify(world.JOHN)
     return [
         {"lab": 1, "step": "Understand", "what happens": f"intent {c['intent']} at {c['confidence']:.2f}: "
                                                          f"{c['band']}, route to the agent"},
@@ -56,7 +56,7 @@ def journey() -> list[dict]:
         {"lab": 4, "step": "Loop & plan", "what happens": "reflection fixes 'refunds take 3 days' → 'within 5 "
                                                           "working days [POL-12 §3]'"},
         {"lab": 7, "step": "Remember", "what happens": "after the reply: save 'new phone number', reject the card "
-                                                       "number she pasted"},
+                                                       "number he pasted"},
         {"lab": 9, "step": "Production", "what happens": "every step checkpointed; disputes above ₹5,000 wait for a "
                                                          "person"},
     ]

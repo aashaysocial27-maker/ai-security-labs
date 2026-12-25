@@ -38,7 +38,7 @@ class AuditLog:
         return None
 
 
-ASHA_EVENTS = [
+JOHN_EVENTS = [
     {"t": "10:18:02", "actor": "ACC-2207", "action": "login", "result": "ok (MFA)", "trace": "4bf9…"},
     {"t": "10:18:40", "actor": "guard v4", "action": "input check", "result": "allow 0.02", "trace": "4bf9…"},
     {"t": "10:19:55", "actor": "agent v13 for ACC-2207", "action": "create_dispute(T-5532)", "result": "200 DR-4471",
@@ -49,9 +49,9 @@ ASHA_EVENTS = [
 ]
 
 
-def asha_log() -> AuditLog:
+def john_log() -> AuditLog:
     log = AuditLog()
-    for e in ASHA_EVENTS:
+    for e in JOHN_EVENTS:
         log.append(e)
     return log
 

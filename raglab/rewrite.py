@@ -1,7 +1,7 @@
 """Step 4 · Rewrite the query: concepts 11 (query rewriting) and 12 (HyDE).
 
     from raglab import rewrite
-    rewrite.rewrite("and will I be told?", history=[asha_question, answer])        # offline rules
+    rewrite.rewrite("and will I be told?", history=[john_question, answer])        # offline rules
     rewrite.rewrite(q, history, model="haiku")                                    # a model rewrites it
     rewrite.hyde("How long will the refund take?")                                # a pretend answer to search with
 

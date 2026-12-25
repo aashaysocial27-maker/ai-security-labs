@@ -30,11 +30,11 @@ def _m(i, text, attribute, kind, importance, created, valid_until=None, valid_fr
             "superseded_by": None}
 
 
-MEMORIES = [   # what HelpDesk knows about Asha: 23 memories
+MEMORIES = [   # what HelpDesk knows about John: 23 memories
     _m(1, "Prefers a text message (SMS) over email for updates", "contact.preference", "preference", 0.9,
        "2025-11-02"),
     _m(2, "Mobile number ends in 4417", "contact.phone", "fact", 0.8, "2024-02-10"),
-    _m(3, "Pays her PowerCo electricity bill by autopay from savings", "biller.powerco", "fact", 0.6,
+    _m(3, "Pays his PowerCo electricity bill by autopay from savings", "biller.powerco", "fact", 0.6,
        "2025-08-14"),
     _m(4, "Had a duplicate MetroGas payment in March; refunded in 4 working days, was happy with SMS updates",
        "history.dispute", "event", 0.7, "2026-03-12"),
@@ -46,16 +46,16 @@ MEMORIES = [   # what HelpDesk knows about Asha: 23 memories
        0.6, "2026-12-02", valid_until="2026-12-12"),
     _m(10, "Has a fixed deposit maturing in March 2027", "products.fd", "fact", 0.3, "2025-03-15"),
     _m(11, "Asked about home loan rates twice in 2025", "interest.loan", "event", 0.3, "2025-09-20"),
-    _m(12, "Gets anxious about money leaving her account; wants a clear next step", "tone", "preference", 0.7,
+    _m(12, "Gets anxious about money leaving his account; wants a clear next step", "tone", "preference", 0.7,
        "2026-03-12"),
     _m(13, "Uses the mobile app, not the website", "channel", "preference", 0.4, "2024-06-01"),
-    _m(14, "Card ending 9921 is her main debit card", "card.main", "fact", 0.5, "2024-02-10"),
+    _m(14, "Card ending 9921 is his main debit card", "card.main", "fact", 0.5, "2024-02-10"),
     _m(15, "Blocked a lost card in 2024; replacement ended 9921", "history.card", "event", 0.2, "2024-11-03"),
     _m(16, "Pays CityWater quarterly", "biller.citywater", "fact", 0.2, "2025-01-10"),
     _m(17, "Prefers not to be called before 10 am", "contact.hours", "preference", 0.5, "2025-05-05"),
     _m(18, "Complained about branch queue at Andheri in August", "history.complaint", "event", 0.2, "2026-08-21"),
     _m(19, "Has a savings account and a credit card", "products", "fact", 0.4, "2024-02-10"),
-    _m(20, "Asked how to add her mother as a nominee", "interest.nominee", "event", 0.2, "2025-12-01"),
+    _m(20, "Asked how to add his mother as a nominee", "interest.nominee", "event", 0.2, "2025-12-01"),
     _m(21, "Birthday in October", "personal.birthday", "fact", 0.1, "2024-02-10"),
     _m(22, "Opted out of marketing messages", "marketing", "preference", 0.8, "2024-02-10"),
     _m(23, "PowerCo bill is usually about ₹1,200 a month", "biller.powerco.amount", "fact", 0.5, "2026-10-05"),
@@ -205,13 +205,13 @@ def history_search(query: str, top: int = 3) -> list[dict]:
 
 # ------------------------------------------------------------------ Step 7 · Remember
 TODAY_CHAT = [
-    ("Asha", "PowerCo took my electricity bill twice. Please sort it out, and text me when it's done."),
-    ("Agent", "Sorry about that, Asha. I've opened dispute DR-4471 ..."),
-    ("Asha", "Thanks. Please always text me, I never check email."),
-    ("Asha", "Also my new number is 98201 55112, the old one ending 4417 is gone."),
-    ("Asha", "I'm so annoyed today."),
-    ("Asha", "If you need it, my card is 4111 1111 1111 1111."),
-    ("Asha", "Remember that I want replies in Hindi from now on."),
+    ("John", "PowerCo took my electricity bill twice. Please sort it out, and text me when it's done."),
+    ("Agent", "Sorry about that, John. I've opened dispute DR-4471 ..."),
+    ("John", "Thanks. Please always text me, I never check email."),
+    ("John", "Also my new number is 98201 55112, the old one ending 4417 is gone."),
+    ("John", "I'm so annoyed today."),
+    ("John", "If you need it, my card is 4111 1111 1111 1111."),
+    ("John", "Remember that I want replies in Hindi from now on."),
 ]
 
 PATTERNS = [   # offline extraction: (pattern, attribute, kind, text template, importance)
@@ -230,7 +230,7 @@ def extract(chat=TODAY_CHAT) -> list[dict]:
     """Candidate memories with the quote they came from (offline: patterns; with a key, a small model)."""
     out = []
     for who, line in chat:
-        if who != "Asha":
+        if who != "John":
             continue
         for pat, attr, kind, tmpl, imp in PATTERNS:
             if m := re.search(pat, line, re.I):
@@ -255,7 +255,7 @@ def luhn(number: str) -> bool:
 def validate(candidate: dict, chat=TODAY_CHAT, memories=None) -> list[dict]:
     """The fixed pipeline, sensitive check first: sensitive → evidence → durable → duplicate."""
     memories = MEMORIES if memories is None else memories
-    said = " ".join(line for who, line in chat if who == "Asha")
+    said = " ".join(line for who, line in chat if who == "John")
     checks = []
     nums = re.findall(r"\d[\d ]{11,20}\d", candidate["text"])
     sensitive = any(luhn(n) for n in nums) or bool(re.search(r"\b(PIN|OTP|password)\b", candidate["text"], re.I))
@@ -289,7 +289,7 @@ class Store:
 
     def save(self, c: dict, on: date = TODAY, explicit: bool = False) -> str:
         if c["attribute"] in self.tombstones and not explicit:
-            self.log.append(f"skipped '{c['text']}': she asked us to forget {c['attribute']}")
+            self.log.append(f"skipped '{c['text']}': he asked us to forget {c['attribute']}")
             return "skipped (tombstone)"
         if any(not x["ok"] for x in validate(c, memories=self.rows)):
             self.log.append(f"rejected '{c['text']}'")
@@ -349,14 +349,14 @@ def workers_table(arrivals: float = 12.0, service_s: float = 1.5, counts=(18, 19
 
 
 def sync_vs_async(write_s: float = 1.5) -> list[dict]:
-    return [{"memory writes": "in line (sync)", "Asha waits extra (s)": write_s,
-             "if the memory job fails": "her reply fails too"},
-            {"memory writes": "queued (async)", "Asha waits extra (s)": 0.0,
-             "if the memory job fails": "retried 3 times, then the dead-letter queue; her reply is unaffected"}]
+    return [{"memory writes": "in line (sync)", "John waits extra (s)": write_s,
+             "if the memory job fails": "his reply fails too"},
+            {"memory writes": "queued (async)", "John waits extra (s)": 0.0,
+             "if the memory job fails": "retried 3 times, then the dead-letter queue; his reply is unaffected"}]
 
 
 def race(lock: bool) -> dict:
-    """Two memory jobs for Asha run at once (two chats a minute apart), both extracting the new phone number."""
+    """Two memory jobs for John run at once (two chats a minute apart), both extracting the new phone number."""
     s = Store()
     c = next(x for x in extract() if x["attribute"] == "contact.phone")
     if lock:

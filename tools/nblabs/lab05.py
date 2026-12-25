@@ -32,22 +32,22 @@ display(pd.DataFrame(actions.blast_radius()))
 # What: Show the worst each tool could do (blast radius). Why: limits must match the possible damage.
 display(pd.DataFrame(actions.tool_volume()))
 # What: Show how often each tool is used. Why: controls must not slow down common, safe actions.'''),
-    code('''print("Asha's 3rd dispute this hour:", actions.rate_check(2, 900))
-# What: Check Asha's third dispute this hour. Why: a normal customer.
-print("Her 6th:", actions.rate_check(6, 900))   # What: Check her sixth. Why: too many in an hour should be slowed.
+    code('''print("John's 3rd dispute this hour:", actions.rate_check(2, 900))
+# What: Check John's third dispute this hour. Why: a normal customer.
+print("His 6th:", actions.rate_check(6, 900))   # What: Check his sixth. Why: too many in an hour should be slowed.
 print("A burst across all users:", actions.rate_check(1, 3_100))
 # What: Check a burst across all users. Why: a sudden spike may be an attack.'''),
     md(f"""
 140 endpoints become 4; "any account" becomes "the user's own"; unlimited writes become 5 disputes an hour.
 
-## Part B · The agent acts *for* Asha, with her rights {concept_tag(16)}
+## Part B · The agent acts *for* John, with his rights {concept_tag(16)}
 
 Each session gets an **on-behalf-of token**: who the customer is, which agent acts, which scopes, which accounts, and
 an expiry 15 minutes away. It's signed, so neither the model nor Mallory can change it.
 """),
     code('''NOW = 1_000_000   # What: A fixed "now", in seconds. Why: so the example gives the same result every time.
-tok = actions.mint_token(world.ASHA_ACCOUNT, ["transactions:read", "disputes:create"], NOW)
-# What: Make a short-lived token for Asha that allows reading transactions and creating disputes. Why: tools get only the access the task needs.
+tok = actions.mint_token(world.JOHN_ACCOUNT, ["transactions:read", "disputes:create"], NOW)
+# What: Make a short-lived token for John that allows reading transactions and creating disputes. Why: tools get only the access the task needs.
 print(tok[:60], "…")   # What: Print the start of the token. Why: see what it looks like.
 print(actions.read_token(tok))   # What: Print what's inside it. Why: who it's for, what it allows, and when it expires.'''),
     md("""
@@ -63,8 +63,8 @@ scopes; split, don't search the string), and lists the account.
 
 may_call = checks.check_may_call(may_call)   # What: Check your function. Why: the results below depend on it.
 claims = actions.read_token(tok)   # What: Read the token. Why: the claims to check.
-print("dispute on Asha's account:", may_call(claims, "disputes:create", world.ASHA_ACCOUNT, NOW))
-# What: Try a dispute on Asha's account. Why: should be allowed.
+print("dispute on John's account:", may_call(claims, "disputes:create", world.JOHN_ACCOUNT, NOW))
+# What: Try a dispute on John's account. Why: should be allowed.
 print("transactions of ACC-2208:", may_call(claims, "transactions:read", world.OTHER_ACCOUNT, NOW))
 # What: Try reading another customer's transactions. Why: must be refused, whatever the model says.''',
          '''def may_call(claims, scope, account, now):
@@ -74,8 +74,8 @@ print("transactions of ACC-2208:", may_call(claims, "transactions:read", world.O
 
 may_call = checks.check_may_call(may_call)   # What: Check your function. Why: the results below depend on it.
 claims = actions.read_token(tok)   # What: Read the token. Why: the claims to check.
-print("dispute on Asha's account:", may_call(claims, "disputes:create", world.ASHA_ACCOUNT, NOW))
-# What: Try a dispute on Asha's account. Why: should be allowed.
+print("dispute on John's account:", may_call(claims, "disputes:create", world.JOHN_ACCOUNT, NOW))
+# What: Try a dispute on John's account. Why: should be allowed.
 print("transactions of ACC-2208:", may_call(claims, "transactions:read", world.OTHER_ACCOUNT, NOW))
 # What: Try reading another customer's transactions. Why: must be refused, whatever the model says.'''),
     code('''display(pd.DataFrame(actions.authz_demo()))
@@ -130,7 +130,7 @@ display(pd.DataFrame([{"job": n, **actions.run_in_sandbox(j)} for n, j in action
 # What: Run sample jobs in the sandbox and show the results. Why: harmful jobs are contained.
 print(actions.sandbox_capacity())   # What: Print the sandbox capacity needed. Why: a cost to plan for.'''),
     md("""
-Asha's bill is parsed in a fresh microVM with no network and no secrets. A zip bomb is killed at 10 s, a link fetch
+John's bill is parsed in a fresh microVM with no network and no secrets. A zip bomb is killed at 10 s, a link fetch
 fails, a parser crash destroys only that VM. Capacity by Little's law: 3 files a second × 0.75 s = **2.25 busy VMs**;
 a warm pool of 8 is plenty, about 8.3 vCPU-hours a day.
 """),

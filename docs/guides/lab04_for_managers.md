@@ -5,7 +5,7 @@
 
 ## Why this matters to you
 At today's retention the bank holds **27 million chats and 30 million trace records**: everything a breach could
-expose. Retrieval without access control returns the fraud playbook and another customer's statement to Asha.
+expose. Retrieval without access control returns the fraud playbook and another customer's statement to John.
 
 ## 1 · Who may read what (4 min) · concept 12
 Open **🗄️ 4 · Data**, set **ACL filtering** to *none* and click **Search and ingest**: two leaks. *post-filter* is safe
